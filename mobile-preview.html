@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse｜スマートフォン表示のプレビュー</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *{box-sizing:border-box}
+    :root{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#103e36;background:#f4f8f6;--scale:1}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 78% 60%,#d6eee6,transparent 65%)}
+    main{width:min(920px,94vw);display:flex;justify-content:center;align-items:center;gap:clamp(36px,9vw,150px);padding:20px 0}
+    .guide{width:min(310px,35vw)}
+    .brand{display:flex;align-items:center;gap:12px;font:bold 30px/1.2 Arial,sans-serif;letter-spacing:-1px}
+    .brand svg{width:38px;color:#147ed7}
+    .brand em{font-style:normal;color:#00806c}
+    h1{font-size:clamp(20px,2.3vw,27px);margin:30px 0 8px;letter-spacing:.015em}
+    p{font-size:14px;line-height:1.9;margin:0 0 22px;color:#45635d}
+    button,a{background:none;font:inherit;border:none;cursor:pointer;text-decoration:none;color:inherit}
+    button:hover,a:hover{color:#00806c}
+    nav{border-top:1px solid #bfd6cd;margin-bottom:24px}
+    nav button{padding:15px 3px;width:100%;font-size:15px;text-align:left;font-weight:bold;border-bottom:1px solid #bfd6cd}
+    nav span{display:inline-block;min-width:34px;font:italic bold 16px Georgia;color:#00806c}
+    nav button::after{content:'→';float:right;transition:transform .2s}
+    nav button:hover::after{transform:translateX(3px)}
+    .links{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600}
+    .links a,.links button{padding:11px 14px;background:white;color:#006e60;border-radius:28px;min-height:44px;display:inline-flex;align-items:center}
+    .links a:hover,.links button:hover{background:#e2f2ec}
+    small{display:block;margin-top:24px;color:#526761;font-size:12px}
+    .phone{position:relative;width:calc(410px * var(--scale));height:calc(864px * var(--scale));flex:none;
+      overflow:clip;border-radius:calc(42px * var(--scale));box-shadow:0 26px 55px #07332b26,0 0 0 2px #a2b3ac}
+    iframe{box-sizing:content-box;border:10px solid #122823;border-radius:42px;width:390px;height:844px;background:white;
+      display:block;transform:scale(var(--scale));transform-origin:top left}
+    @media(max-height:760px){
+      nav button{padding:11px 3px}
+      h1{margin-top:18px}
+      p{margin-bottom:14px}
+      nav{margin-bottom:16px}
+      small{margin-top:14px}
+    }
+    @media(max-height:720px) and (min-width:741px){
+      nav button{padding:9px 3px;min-height:42px}
+      .guide p{font-size:13px}
+      .links{gap:5px}
+      .links a,.links button{font-size:12px;padding-inline:8px}
+    }
+    @media(max-width:740px){.guide{display:none}main{gap:0;width:100%;padding:0}.phone,iframe{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none;transform:none;display:block}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="guide">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 260 200"><path d="M20 122 C30 82 44 46 60 33 C71 24 79 33 76 60 C72 96 68 126 76 148 C81 162 94 160 102 132 C112 98 122 62 134 46 C143 35 152 41 152 64 C152 98 150 126 156 148 C160 162 173 158 181 130 C190 99 197 68 207 54 C215 43 224 50 223 70 C222 90 218 106 222 120 C226 134 238 118 246 94" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/></svg>
+        <span>M<em>u</em>se</span>
+      </div>
+      <h1>スマホ版プレビュー</h1>
+      <p>右の画面をスクロールするか、下の項目を選んで移動できます。</p>
+      <nav aria-label="プレビューの表示位置">
+        <button data-jump="top"><span>↑</span>トップ動画</button>
+        <button data-jump="about"><span>01</span>京都旅行のしおり</button>
+        <button data-jump="usecases"><span>02</span>日常での活用例</button>
+        <button data-jump="x-cases"><span>03</span>Xで見つけた活用例</button>
+        <button data-jump="faq"><span>04</span>よくある質問</button>
+        <button data-jump="consult"><span>✦</span>使い方の相談</button>
+      </nav>
+      <div class="links">
+        <button id="replay" type="button">最初から再生 ↻</button>
+        <a href="demo.html" target="_blank" rel="noopener">PC版を見る ↗</a>
+        <a href="index.html" target="_blank" rel="noopener">元のサイト ↗</a>
+      </div>
+      <small>390 × 844 px・フォームの送信はデモです。</small>
+    </div>
+    <div class="phone">
+      <iframe id="preview" src="demo.html?phone" title="Museのモバイル版デモ" allow="autoplay"></iframe>
+    </div>
+  </main>
+  <script>
+    const frame = document.getElementById("preview");
+    const fit = () => document.documentElement.style.setProperty("--scale",Math.min(1, (innerHeight-52)/864, innerWidth*.51/410));
+    fit();
+    window.addEventListener("resize",fit);
+    const initial = [...document.querySelectorAll("[data-jump]")].find(btn => "#" + btn.dataset.jump === location.hash);
+    if (initial) frame.addEventListener("load", () => initial.click(), {once:true});
+    document.querySelectorAll("[data-jump]").forEach(button => button.addEventListener("click", () => {
+      frame.contentWindow.postMessage(button.dataset.jump, location.protocol==="file:"?"*":location.origin);
+    }));
+    document.getElementById("replay").addEventListener("click", () => {frame.src="demo.html?phone&start="+Date.now()});
+  </script>
+</body>
+</html>
