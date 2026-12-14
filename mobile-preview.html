@@ -55,12 +55,13 @@
         <span>M<em>u</em>se</span>
       </div>
       <h1>スマホ版プレビュー</h1>
-      <p>右の画面をスクロールするか、下の項目を選んで移動できます。</p>
+      <p>京都のしおりでは旅程を変更できます。Xの投稿画像はタップして拡大できます。</p>
       <nav aria-label="プレビューの表示位置">
         <button data-jump="top"><span>↑</span>トップ動画</button>
         <button data-jump="about"><span>01</span>京都旅行のしおり</button>
         <button data-jump="usecases"><span>02</span>日常での活用例</button>
         <button data-jump="x-cases"><span>03</span>Xで見つけた活用例</button>
+        <button data-jump="x-gallery"><span>↳</span>Xの投稿画像を見る</button>
         <button data-jump="faq"><span>04</span>よくある質問</button>
         <button data-jump="consult"><span>✦</span>使い方の相談</button>
       </nav>
@@ -81,11 +82,26 @@
     fit();
     window.addEventListener("resize",fit);
     const initial = [...document.querySelectorAll("[data-jump]")].find(btn => "#" + btn.dataset.jump === location.hash);
-    if (initial) frame.addEventListener("load", () => initial.click(), {once:true});
+    let pending = initial?.dataset.jump;
+    let ready = false;
+    function jump(section) {
+      frame.contentWindow.postMessage(section, location.protocol==="file:"?"*":location.origin);
+    }
+    // A section can be selected before the embedded page has registered its listener.
+    frame.addEventListener("load", () => {
+      ready = true;
+      if (pending) jump(pending);
+      pending = undefined;
+    });
     document.querySelectorAll("[data-jump]").forEach(button => button.addEventListener("click", () => {
-      frame.contentWindow.postMessage(button.dataset.jump, location.protocol==="file:"?"*":location.origin);
+      if (ready) jump(button.dataset.jump);
+      else pending = button.dataset.jump;
     }));
-    document.getElementById("replay").addEventListener("click", () => {frame.src="demo.html?phone&start="+Date.now()});
+    document.getElementById("replay").addEventListener("click", () => {
+      ready = false;
+      pending = undefined;
+      frame.src="demo.html?phone&start="+Date.now();
+    });
   </script>
 </body>
 </html>
