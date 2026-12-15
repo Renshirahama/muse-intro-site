@@ -64,7 +64,7 @@
       }
       .header-in{display:flex;align-items:center;gap:28px;height:72px}
       .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
-      .brand .mark{width:38px;height:38px}
+      .brand .mark{width:38px;height:38px;mix-blend-mode:multiply}
       .brand .name{font-family:var(--font-disp);font-weight:900;font-size:26px;letter-spacing:.01em;line-height:1}
       .brand .name em{font-style:normal;color:var(--accent)}
       .brand .sub{font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:.06em;line-height:1.2}
@@ -709,9 +709,9 @@
       .behind p{max-width:28em}
 
       /* Pick a use case */
-      .everyday .wrap{text-align:center}
-      .everyday .chapter{justify-content:center}
-      .moments{border-radius:99px;padding:5px;background:#eef5f2;max-width:485px;margin:36px auto;gap:2px}
+      .everyday .wrap{text-align:left}
+      .everyday .chapter{justify-content:flex-start}
+      .moments{border-radius:99px;padding:5px;background:#eef5f2;max-width:485px;margin:36px 0;gap:2px}
       .moments button{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:99px;font-size:16px}
       @media(hover:hover){.moments button[aria-selected="false"]:hover{background:#dfefea}}
       .moments [aria-selected="true"],.page-jump [aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 7px #005f501c}
@@ -727,7 +727,7 @@
       .muse-reply strong{display:block;font:900 23px/1.3 var(--font-disp);color:var(--accent-dark)}
       .muse-reply p{font-size:18px;line-height:1.95;margin:10px 0 0;max-width:20em;font-weight:500}
       .scene-result .btn{margin:26px 0 0 74px;font-size:15px;padding-inline:22px}
-      .all-cases{margin:38px auto 0;border-bottom:1px solid #aecac2}
+      .all-cases{display:flex;width:fit-content;margin:38px auto 0;border-bottom:1px solid #aecac2}
 
       /* Let each section come into focus without moving the scroll anchors. */
       @keyframes museBloom{
@@ -802,11 +802,11 @@
       .portrait{position:relative;flex:none;margin-bottom:-17px;width:28%;max-width:126px}
       .portrait .blink-face{width:100%;aspect-ratio:1;border-radius:50%;outline:1px solid #ffffff75;outline-offset:6px;transform:rotate(-7deg)}
       .portrait .spark-pair{position:absolute;top:-22%;left:-14%;color:#ffcd74;width:38%;transform:rotate(-15deg)}
-      .consult-bubble{flex:1;position:relative;align-self:center;background:#e3faf2;color:#164138;text-align:left;
+      .consult-bubble{flex:1;min-width:0;max-width:640px;position:relative;align-self:center;background:#e3faf2;color:#164138;text-align:left;
         padding:16px 20px 18px;border-radius:22px 22px 22px 5px;margin-bottom:23px;font-size:16px;font-weight:500;line-height:1.7}
       .consult-bubble::after{content:"";position:absolute;bottom:0;left:-10px;border-right:16px solid #e3faf2;border-top:14px solid transparent}
       .consult-bubble strong{display:block;color:#006654;font:900 19px/1.35 var(--font-disp);margin-bottom:4px}
-      #invite-response{min-height:5.1em;text-wrap:balance}
+      #invite-response{min-height:3.4em;line-break:strict;overflow-wrap:anywhere}
       .consult-bubble .muse-dots{display:none;position:absolute;top:56%;left:22px;color:#006654}
       .thinking .consult-bubble .muse-dots{display:inline-flex}
       .thinking #invite-response{opacity:0}
@@ -901,7 +901,6 @@
         .scene-result .btn{margin:19px 0 0;width:100%;font-size:15px;min-height:50px}
         .text-link{font-size:14px}
         .all-cases{margin-top:13px;border-bottom:0}
-        #top>.everyday{padding-bottom:44px}
         .faq-in .display{font-size:clamp(27px,7.6vw,36px)}
         .answers{margin-top:25px}
         #top .answers summary{font-size:15px;gap:9px;padding:19px 0}
@@ -997,7 +996,6 @@
       @media(min-width:761px){
         .muse-reply p br{display:none}
         .muse-reply p{text-wrap:balance}
-        #top>.everyday{padding-block:clamp(58px,5.5vw,88px)}
         .moments{margin-block:27px}
         .all-cases{margin-top:25px}
       }
@@ -1130,7 +1128,6 @@
       /* Selected X posts. One case is visible at any screen size. */
       #top>.x-stories{background:radial-gradient(ellipse at 88% 78%,#ffefd4,transparent 59%),#fcfaf5;padding-block:clamp(28px,50vh - 395px,96px)}
       .x-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:clamp(36px,7vw,104px);align-items:center}
-      .x-directory .display{font-size:clamp(34px,4vw,52px)}
       .x-picker{margin-top:32px;border-top:1px solid #d7dcd3}
       .x-picker button,.x-browse button,.xp-buttons button{appearance:none;background:none;border:none;color:inherit;margin:0;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
       .x-picker button{width:100%;font-size:16px;border-bottom:1px solid #d7dcd3;gap:14px;padding:14px 6px;line-height:1.6;justify-content:start;color:#56645f}
@@ -1218,14 +1215,11 @@
       @media(max-width:970px){
         .x-layout{gap:30px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
         .x-source>span>span{display:block;font-size:12px}
-        .x-directory .display{font-size:32px}
       }
       @media(max-width:760px){
         #top>.x-stories{padding-block:34px 38px}
         .x-layout{display:block}
         .x-directory .chapter{margin-bottom:8px}
-        .x-directory .display{font-size:clamp(21px,6.85vw,33px);letter-spacing:0}
-        .x-directory .display br{display:none}
         .x-picker{display:flex;border-top:none;margin:19px 0 17px}
         .x-picker button{padding:6px 2px;font-size:14px;flex:1;min-height:44px;justify-content:center;border-width:2px}
         .x-picker button:nth-child(3){flex:1.15}
@@ -1657,7 +1651,7 @@
             <div class="scene-result">
               <div class="muse-reply">
                 <img decoding="async" src="assets/muse.jpg" alt="" width="58" height="58" loading="lazy">
-                <div><strong>Muse</strong><p>10時から駅前で打ち合わせです。<br>午後は雨の予報です。出かける前に折りたたみ傘をお忘れなく。</p></div>
+                <div><strong>Muse</strong><p>10時から駅前で打ち合わせです。<br>午後は雨の予報です。出かける前に<br>折りたたみ傘をお忘れなく。</p></div>
               </div>
               <button type="button" class="btn btn-outline" data-consult="予定管理">予定管理について相談する <span class="arr">→</span></button>
             </div>
@@ -1673,7 +1667,7 @@
             <div class="scene-result">
               <div class="muse-reply">
                 <img decoding="async" src="assets/muse.jpg" alt="" width="58" height="58" loading="lazy">
-                <div><strong>Muse</strong><p>今日の締め切りは日程調整の1件です。水曜の午後が空いていたので、返信を下書きしました。</p></div>
+                <div><strong>Muse</strong><p>今日の締め切りは日程調整の1件です。<br>水曜の午後が空いていたので、<br>返信を下書きしました。</p></div>
               </div>
               <button type="button" class="btn btn-outline" data-consult="メール">メールについて相談する <span class="arr">→</span></button>
             </div>
@@ -1689,7 +1683,7 @@
             <div class="scene-result">
               <div class="muse-reply">
                 <img decoding="async" src="assets/muse.jpg" alt="" width="58" height="58" loading="lazy">
-                <div><strong>Muse</strong><p>軽さを優先するなら、重さ150gの350mLボトルがよさそうです。色は白と黒から選べます。</p></div>
+                <div><strong>Muse</strong><p>軽さを優先するなら、重さ150gの<br>350mLボトルがよさそうです。<br>色は白と黒から選べます。</p></div>
               </div>
               <button type="button" class="btn btn-outline" data-consult="買い物">買い物について相談する <span class="arr">→</span></button>
             </div>
@@ -1703,7 +1697,7 @@
           <div class="x-directory">
             <div class="chapter"><span>03</span>みんなの使い方</div>
             <h2 class="display" id="x-heading">Xで見つけた<br><em>Museの活用例</em></h2>
-            <p class="x-hint">再現動画 5件<a href="#x-gallery">投稿画像 16件 ↓</a><span class="swipe-hint">横にスワイプ →</span></p>
+            <p class="x-hint">再現動画 5件<a href="#x-gallery">投稿 32件 ↓</a><span class="swipe-hint">横にスワイプ →</span></p>
             <div class="x-picker" role="group" aria-label="Xの投稿を選ぶ">
               <button type="button" aria-controls="xp-1" aria-pressed="true" aria-label="電話営業の投稿">
                 <svg aria-hidden="true"><use href="#xp-call"/></svg><span class="xp-long">電話営業</span><span class="xp-short">営業</span><svg aria-hidden="true"><use href="#xp-arrow"/></svg>
@@ -1738,7 +1732,7 @@
                 </a>
                 <h3 id="xp-h1">求人企業に電話し、面談を設定</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/call.mp4" data-poster="assets/cases/call.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。求人の更新順に電話し、介護施設の採用担当者と火曜14時の面談を設定。元動画の途中経過は架電12件、接続7件、トス獲得2件、アポ成立1件。"></video>
+                  <video data-src="assets/cases/call.mp4" data-poster="assets/cases/call.webp" poster="assets/cases/call.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。求人の更新順に電話し、介護施設の採用担当者と火曜14時の面談を設定。元動画の途中経過は架電12件、接続7件、トス獲得2件、アポ成立1件。"></video>
                   <div class="clip-controls">
                     <button class="clip-toggle" type="button" aria-label="再現動画を再生">
                       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
@@ -1772,7 +1766,7 @@
                 </a>
                 <h3 id="xp-h2">作業の延長を翌日の予定に反映</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/timer.mp4" data-poster="assets/cases/timer.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。提案資料づくりを25分から40分に延長して完了を記録。翌朝のメール返信も9時25分から9時40分へ変更。"></video>
+                  <video data-src="assets/cases/timer.mp4" data-poster="assets/cases/timer.webp" poster="assets/cases/timer.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。提案資料づくりを25分から40分に延長して完了を記録。翌朝のメール返信も9時25分から9時40分へ変更。"></video>
                   <div class="clip-controls">
                     <button class="clip-toggle" type="button" aria-label="再現動画を再生">
                       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
@@ -1806,7 +1800,7 @@
                 </a>
                 <h3 id="xp-h3">夕飯3日分の献立から食材を注文</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/basket.mp4" data-poster="assets/cases/basket.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。鶏肉のトマト煮、豚肉とキャベツの蒸し煮、肉じゃがの材料6品を合計1,680円で注文。お届け予定は16時から18時。"></video>
+                  <video data-src="assets/cases/basket.mp4" data-poster="assets/cases/basket.webp" poster="assets/cases/basket.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。鶏肉のトマト煮、豚肉とキャベツの蒸し煮、肉じゃがの材料6品を合計1,680円で注文。お届け予定は16時から18時。"></video>
                   <div class="clip-controls">
                     <button class="clip-toggle" type="button" aria-label="再現動画を再生">
                       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
@@ -1840,7 +1834,7 @@
                 </a>
                 <h3 id="xp-h4">動画を編集し、字幕まで修正</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/studio.mp4" data-poster="assets/cases/studio.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。祇園の風景を3章に構成。編集画面で「夜の京都」を「秋の祇園」に直し、人が確認して6分の動画を書き出します。"></video>
+                  <video data-src="assets/cases/studio.mp4" data-poster="assets/cases/studio.webp" poster="assets/cases/studio.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。祇園の風景を3章に構成。編集画面で「夜の京都」を「秋の祇園」に直し、人が確認して6分の動画を書き出します。"></video>
                   <div class="clip-controls">
                     <button class="clip-toggle" type="button" aria-label="再現動画を再生">
                       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
@@ -1874,7 +1868,7 @@
                 </a>
                 <h3 id="xp-h5">グループLINEで集合場所を整理</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/chat.mp4" data-poster="assets/cases/chat.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。グループLINEに招いたMuseが集合する改札を確認。土曜14時に京都駅中央口、夕食の予約はゆいさんとメモにまとめて共有。"></video>
+                  <video data-src="assets/cases/chat.mp4" data-poster="assets/cases/chat.webp" poster="assets/cases/chat.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。グループLINEに招いたMuseが集合する改札を確認。土曜14時に京都駅中央口、夕食の予約はゆいさんとメモにまとめて共有。"></video>
                   <div class="clip-controls">
                     <button class="clip-toggle" type="button" aria-label="再現動画を再生">
                       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
@@ -1923,7 +1917,7 @@
           <div class="gallery-header">
             <div>
               <h2 id="gallery-title" class="display">実際の画面で見る<em>活用例</em></h2>
-              <p>Xの投稿画像や動画の一場面を拡大して見られます。</p>
+              <p>Xの投稿をそのままの形で紹介しています。カードを押すと、画像や頼み方の例を詳しく見られます。</p>
             </div>
             <div class="gallery-filters" role="group" aria-label="投稿を絞り込む">
               <button type="button" aria-pressed="true">すべて</button>
@@ -1935,17 +1929,22 @@
           </div>
           <div class="gallery-grid"></div>
           <template id="gallery-card">
-            <button type="button" class="gallery-card" aria-haspopup="dialog">
-              <span class="gallery-cover">
-                <img alt="" loading="lazy" decoding="async">
-                <span class="gallery-media"></span>
-              </span>
-              <span class="gallery-info">
-                <span class="gallery-category"></span>
-                <strong></strong>
-                <span class="gallery-user"><svg aria-hidden="true"><use href="#xp-logo"/></svg><span></span></span>
-              </span>
-            </button>
+            <article class="gallery-card">
+              <button type="button" class="xp-open" aria-haspopup="dialog">
+                <span class="xp-head">
+                  <img class="xp-avatar" alt="" loading="lazy" decoding="async">
+                  <span class="xp-who"><b class="xp-name"></b><span class="xp-meta"></span></span>
+                  <span class="gallery-category"></span>
+                </span>
+                <span class="xp-text"></span>
+                <span class="xp-media">
+                  <img alt="" loading="lazy" decoding="async">
+                  <span class="gallery-media"></span>
+                </span>
+              </button>
+              <span class="xp-actions" aria-hidden="true"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 4.42-3.584 8-8.005 8H8.756l-4.997 4.997v-5.879C2.32 15.576 1.751 12.966 1.751 10zM7.64 7.6c-.717 0-1.31.593-1.31 1.31 0 .717.593 1.31 1.31 1.31.717 0 1.31-.593 1.31-1.31 0-.717-.593-1.31-1.31-1.31zm5.61 0c-.717 0-1.31.593-1.31 1.31 0 .717.593 1.31 1.31 1.31.717 0 1.31-.593 1.31-1.31 0-.717-.593-1.31-1.31-1.31zm5.61 0c-.717 0-1.31.593-1.31 1.31 0 .717.593 1.31 1.31 1.31.717 0 1.31-.593 1.31-1.31 0-.717-.593-1.31-1.31-1.31z"/></svg><b></b></span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg><b></b></span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.884 13.19c-.351.69-1.365 2.378-3.015 3.71-1.651 1.332-3.986 2.61-6.869 2.61-5.715 0-9-4.49-9-9.01 0-2.755 2.245-5 5-5 1.959 0 3.104.886 4 2.008.896-1.122 2.041-2.008 4-2.008 2.755 0 5 2.245 5 5 0 .562-.144 1.54-.116 1.689zM12 21.504c-3.76 0-6.5-2.122-8.137-4.01C2.223 15.606.5 12.991.5 10.5.5 6.962 3.338 4 6.5 4c2.203 0 3.79 1.292 5.5 3.196C13.71 5.292 15.297 4 17.5 4c3.162 0 6 2.962 6 6.5 0 2.49-1.723 5.106-3.363 6.994-1.637 1.888-4.377 4.01-8.137 4.01z"/></svg><b></b></span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg><b></b></span></span>
+              <a class="xp-source" target="_blank" rel="noopener noreferrer">元投稿を見る <svg aria-hidden="true"><use href="#xp-link"/></svg></a>
+            </article>
           </template>
           <div class="gallery-pages">
             <button type="button" aria-label="前の4件"><svg aria-hidden="true"><use href="#xp-arrow"/></svg>前へ</button>
@@ -2559,7 +2558,9 @@
     <dialog id="gallery-viewer" aria-labelledby="post-title">
       <div class="x-toolbar">
         <a class="post-source" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#xp-logo"/></svg><b></b><time></time>
+          <img alt="">
+          <span class="post-who"><b></b><span class="post-handle"></span></span>
+          <time></time>
           <svg aria-hidden="true"><use href="#xp-link"/></svg>
         </a>
         <button class="close-dialog" type="button" autofocus aria-label="投稿を閉じる"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -2582,6 +2583,10 @@
           <div class="post-copy">
             <h2 id="post-title"></h2>
             <p></p>
+            <blockquote class="post-text">
+              <h3>投稿本文</h3>
+              <p></p>
+            </blockquote>
             <div class="xp-try">
               <h3>こんな頼み方から</h3>
               <p></p>
@@ -4177,5 +4182,65 @@
         refresh();
       })();
     </script>
-  </body>
+    <style>
+      @media (hover:hover) and (pointer:fine) {
+        body, a, button, input, textarea, select, label, [role="button"] {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M7 3 L27 17 L17.5 19.5 L22 29 L17.8 31 L13.4 21.4 L7 27 Z' fill='%232563eb' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 7 3, auto !important;
+        }
+      }
+    </style>
+    <style>
+      @media (max-width:760px){
+        .scroll-hero.is-mobile{height:76svh;min-height:460px}
+        .scroll-hero .sh-stage{height:76svh;min-height:460px}
+      }
+    </style>
+    <style>
+      /* mobile-check2 fixes */
+      #inquiry{max-height:calc(100dvh - 32px);overflow-y:auto}
+      .brand{display:inline-flex;align-items:center;min-height:44px}
+      .x-hint a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
+      @media (min-width:761px){#mainNav a{padding-inline:10px}}
+    </style>
+    <style>
+      @media (hover:hover) and (pointer:fine) {
+        input[type="text"], input[type="email"], input[type="search"], input[type="tel"],
+        input[type="url"], input:not([type]), textarea { cursor: text !important; }
+      }
+    </style>
+    <script>
+      // Case videos: show poster immediately; convert data-URI sources to
+      // Blob URLs (Safari cannot reliably play large data-URI MP4s).
+      document.querySelectorAll("video[data-src]").forEach(function (v) {
+        if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster;
+        var src = v.dataset.src || "";
+        if (src.indexOf("data:") === 0) {
+          fetch(src).then(function (r) { return r.blob(); }).then(function (b) {
+            v.dataset.src = URL.createObjectURL(b);
+            if (v.getAttribute("src") && v.getAttribute("src").indexOf("data:") === 0) {
+              var t = v.currentTime; v.src = v.dataset.src; v.currentTime = t || 0;
+            }
+          }).catch(function () { /* poster remains visible */ });
+        }
+      });
+    </script>
+    <style>
+      /* input-jump fix: keep section-02 reply formatting stable.
+         1) No balance/pretty wrapping (breaks differed between the
+            per-character spans used while typing and the restored
+            plain text, esp. in Safari) and keep the authored <br>.
+         2) Waiting skeleton bars match the 3 reply lines.
+         3) Tab-switch reveal is a gentle fade, no blur/scale morph. */
+      .muse-reply p{text-wrap:wrap}
+      @media(min-width:761px){.muse-reply p br{display:inline}}
+      .muse-reply[data-activity="waiting"] p::before{
+        width:92%;top:.5em;box-shadow:0 1.95em 0 #e9f3ef;box-shadow:0 1lh 0 #e9f3ef}
+      .muse-reply[data-activity="waiting"] p::after{
+        width:64%;top:calc(.5em + 3.9em);top:calc(.5em + 2lh)}
+      @media screen and (prefers-reduced-motion:no-preference){
+        :is(.scene-photo,.scene-result).bloom-in{
+          --bloom-blur:0px;--bloom-scale:1;--bloom-y:8px;animation-duration:.45s}
+      }
+    </style>
+</body>
 </html>
