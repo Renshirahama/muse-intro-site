@@ -1307,6 +1307,177 @@
         .x-hint .swipe-hint{margin-left:.5em;display:inline-block}
         .x-picker{margin:8px 0 12px}
       }
+
+      /* Interactive app-screen recreations replace the silent films. */
+      .case-stage{position:relative;container-type:inline-size;aspect-ratio:4/4.15;display:flex;flex-direction:column;
+        --cs-accent:#00806c;user-select:none;-webkit-user-select:none}
+      .cs-timer{--cs-accent:#3b6fd4}
+      .cs-basket{--cs-accent:#cf7d12}
+      .cs-studio{--cs-accent:#7a5fd0}
+      .cs-chat{--cs-accent:#06a85c}
+      .cs-app{flex:1;min-height:0;margin:3.2cqw 3.2cqw 0;background:#fff;border-radius:3.6cqw;overflow:hidden;
+        display:flex;flex-direction:column;box-shadow:0 1.6cqw 4.5cqw #173f331f,0 0 0 1px #173f3314;text-align:left}
+      .cs-head{display:flex;align-items:center;gap:2.6cqw;padding:2.2cqw 3.6cqw;border-bottom:1px solid #e7efec;flex:none}
+      .cs-ico{width:7.6cqw;height:7.6cqw;max-width:42px;max-height:42px;border-radius:2.6cqw;background:var(--cs-accent);
+        color:#fff;display:grid;place-items:center;flex:none}
+      .cs-ico svg{width:4.8cqw;height:4.8cqw;max-width:24px;max-height:24px}
+      .cs-appname{display:block;font-weight:800;font-size:clamp(13px,3.9cqw,19px);color:#123c34;line-height:1.3}
+      .cs-appsub{display:block;font-size:clamp(10px,2.9cqw,14px);color:#5b6a63;line-height:1.35}
+      .cs-chip{margin-left:auto;flex:none;font-size:clamp(10px,2.7cqw,13px);font-weight:700;color:var(--cs-accent);
+        background:#eef6f3;border-radius:99px;padding:.7cqw 2.6cqw}
+      .cs-body{flex:1;min-height:0;padding:2.8cqw 3.6cqw;display:flex;flex-direction:column;gap:2.5cqw}
+      .case-stage [data-at]{transition:opacity .45s ease,transform .45s cubic-bezier(.22,.9,.3,1.15)}
+      .case-stage.armed [data-at]:not(.on){opacity:0;transform:translateY(2.2cqw) scale(.98);pointer-events:none}
+      .cs-bar{display:flex;align-items:center;gap:10px;padding:0 14px 0 7px;height:47px;flex:none;color:#153d36}
+      .cs-toggle{display:flex;align-items:center;gap:7px;min-width:44px;min-height:44px;padding:0 4px;
+        border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#153d36;cursor:pointer}
+      .cs-toggle svg{width:29px;height:29px;border-radius:50%;background:#153d36;color:#fff;padding:7px;box-sizing:border-box;flex:none}
+      .cs-toggle .pause,.cs-toggle.playing .play{display:none}
+      .cs-toggle.playing .pause{display:block}
+      .cs-track{flex:1;height:4px;border-radius:4px;background:#153d3633;overflow:hidden}
+      .cs-fill{display:block;height:100%;width:0;background:#153d36;border-radius:4px}
+      .cs-clock{font:700 12px/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .cs-meter{display:block;height:2.3cqw;min-height:7px;border-radius:99px;background:#e4efe9;overflow:hidden}
+      .cs-meter i{display:block;height:100%;width:0;border-radius:99px;background:var(--cs-accent)}
+      /* call */
+      .cs-appt{display:flex;align-items:center;gap:3cqw;background:#e9f8f2;border:1.5px solid #b9e4d4;
+        border-radius:3.2cqw;padding:2.5cqw 3.6cqw}
+      .cs-appt-check{width:9cqw;height:9cqw;max-width:44px;max-height:44px;border-radius:50%;background:var(--cs-accent);
+        color:#fff;display:grid;place-items:center;flex:none}
+      .cs-appt-check svg{width:5cqw;height:5cqw;max-width:24px;max-height:24px}
+      .cs-appt-main{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+      .cs-appt-main strong{font-size:clamp(19px,6.2cqw,31px);color:#0d3d33;letter-spacing:.01em;white-space:nowrap}
+      .cs-appt-main span{font-size:clamp(11px,3.2cqw,16px);color:#3d5c52;font-weight:700;white-space:nowrap}
+      .cs-appt-side{margin-left:auto;text-align:right;display:flex;flex-direction:column;line-height:1.4;flex:none}
+      .cs-appt-side b{color:var(--cs-accent);font-size:clamp(12px,3.5cqw,17px)}
+      .cs-appt-side span{font-size:clamp(10px,2.9cqw,14px);color:#5b6a63;white-space:nowrap}
+      .cs-progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;
+        font-size:clamp(11px,3.3cqw,16px);font-weight:700;color:#33524a;margin-bottom:1.8cqw}
+      .cs-progress-label b{font-size:clamp(15px,4.6cqw,23px);color:#0d3d33;font-variant-numeric:tabular-nums}
+      .cs-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw;margin-top:auto}
+      .cs-tile{background:#f3faf6;border-radius:2.9cqw;padding:2.1cqw 1cqw;text-align:center}
+      .cs-tile b{display:block;font-size:clamp(17px,6cqw,30px);line-height:1.12;color:#0d3d33;font-variant-numeric:tabular-nums}
+      .cs-tile span{font-size:clamp(10px,2.8cqw,13.5px);font-weight:700;color:#52705f}
+      .cs-tile.hot{background:var(--cs-accent)}
+      .cs-tile.hot b{color:#fff}
+      .cs-tile.hot span{color:#d9f4ea}
+      /* timer */
+      .cs-timer-row{display:flex;gap:4.5cqw;align-items:center;flex:1;min-height:0}
+      .cs-ring{position:relative;width:39cqw;max-width:196px;aspect-ratio:1;flex:none}
+      .cs-ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+      .cs-ring circle{fill:none;stroke-width:8.5}
+      .cs-ring-bg{stroke:#e2ebf7}
+      .cs-ring-fg{stroke:var(--cs-accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+      .cs-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;text-align:center;padding:0 3cqw}
+      .cs-ring-center strong{font-size:clamp(26px,9.5cqw,48px);line-height:1.05;color:#16324f;font-variant-numeric:tabular-nums}
+      .cs-ring-center strong small{font-size:.42em;font-weight:800;margin-left:.08em}
+      .cs-ring-center>span{font-size:clamp(10px,3cqw,15px);font-weight:700;color:#5b6a7d}
+      .cs-ring-center .cs-done-label{display:inline-flex;align-items:center;gap:1.2cqw;color:var(--cs-accent)}
+      .cs-done-label svg{width:4cqw;height:4cqw;max-width:19px;max-height:19px}
+      .cs-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:2.6cqw}
+      .cs-task,.cs-schedule{background:#f5f8fd;border:1px solid #e0eaf6;border-radius:3.2cqw;padding:2.7cqw 3.6cqw;
+        display:flex;flex-direction:column;gap:1cqw;align-items:flex-start}
+      .cs-task-name{font-weight:800;font-size:clamp(14px,4.2cqw,21px);color:#16324f}
+      .cs-task-meta{font-size:clamp(11px,3.2cqw,16px);color:#5b6a7d;font-weight:700}
+      .cs-badge{background:var(--cs-accent);color:#fff;font-weight:800;font-size:clamp(11px,3.2cqw,16px);
+        border-radius:99px;padding:.8cqw 3cqw}
+      .cs-schedule-label{font-size:clamp(10px,2.9cqw,14px);font-weight:700;color:#5b6a7d}
+      .cs-schedule-row{display:flex;align-items:baseline;gap:3cqw;flex-wrap:wrap;font-weight:800;
+        font-size:clamp(14px,4.2cqw,21px);color:#16324f}
+      .cs-time{display:inline-flex;align-items:baseline;gap:2cqw;font-variant-numeric:tabular-nums}
+      .cs-time s{color:#93a5ba;font-weight:700}
+      .cs-time b{color:var(--cs-accent);font-size:1.25em}
+      .cs-schedule-note{font-size:clamp(10px,2.9cqw,14px);color:#5b6a7d;font-weight:700}
+      /* basket */
+      .cs-menus{display:flex;gap:2cqw;flex-wrap:wrap}
+      .cs-menu{background:#fff3df;color:#8a5a10;font-weight:800;font-size:clamp(10px,2.75cqw,14px);
+        border-radius:99px;padding:.9cqw 2.6cqw;white-space:nowrap}
+      .cs-items{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+      .cs-item{display:flex;align-items:center;gap:2.3cqw;background:#fdfaf3;border:1px solid #f0e3c8;
+        border-radius:2.7cqw;padding:1.65cqw 2.6cqw;min-width:0}
+      .cs-check{width:5cqw;height:5cqw;max-width:27px;max-height:27px;border-radius:50%;background:var(--cs-accent);
+        color:#fff;display:grid;place-items:center;flex:none}
+      .cs-check svg{width:3.4cqw;height:3.4cqw;max-width:16px;max-height:16px}
+      .cs-item-name{font-weight:800;font-size:clamp(11.5px,3.5cqw,17px);color:#3d2f16;white-space:nowrap}
+      .cs-item-tag{margin-left:auto;font-size:clamp(9.5px,2.6cqw,13px);color:#a07c3f;font-weight:700;white-space:nowrap}
+      .cs-total{margin-top:auto;display:flex;align-items:center;gap:3cqw;flex-wrap:wrap;
+        background:#fff6e3;border-radius:3.2cqw;padding:2.3cqw 3.6cqw}
+      .cs-total-main{display:flex;flex-direction:column;line-height:1.3}
+      .cs-total-main small{font-size:clamp(10px,2.8cqw,13.5px);color:#8a6a35;font-weight:700}
+      .cs-total-main strong{font-size:clamp(17px,5.4cqw,27px);color:#3d2f16}
+      .cs-total-main b{font-variant-numeric:tabular-nums}
+      .cs-total-side{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:1.6cqw}
+      .cs-delivery{background:#fff;border:1.5px solid #ecd9ae;color:#8a5a10;font-weight:800;
+        font-size:clamp(10.5px,3.1cqw,15.5px);border-radius:99px;padding:1cqw 3.2cqw;white-space:nowrap}
+      .cs-ordered{display:inline-flex;align-items:center;gap:1.4cqw;background:var(--cs-accent);color:#fff;
+        font-weight:800;font-size:clamp(11px,3.3cqw,16px);border-radius:99px;padding:1.2cqw 3.4cqw;white-space:nowrap}
+      .cs-ordered svg{width:4cqw;height:4cqw;max-width:19px;max-height:19px}
+      /* studio */
+      .cs-preview{position:relative;flex:none;aspect-ratio:16/5.25;border-radius:3.2cqw;overflow:hidden;
+        background:linear-gradient(180deg,#3b2d63 0%,#7a4a7e 52%,#d97b5f 100%)}
+      .cs-sun{position:absolute;left:62%;top:34%;width:11cqw;height:11cqw;max-width:56px;max-height:56px;
+        border-radius:50%;background:#ffd9a0;box-shadow:0 0 6cqw #ffb37a99}
+      .cs-mountains{position:absolute;inset:auto 0 0;height:58%;
+        background:linear-gradient(180deg,#2c2148,#1d1733);
+        clip-path:polygon(0 62%,14% 30%,27% 55%,40% 18%,55% 48%,68% 26%,82% 52%,100% 34%,100% 100%,0 100%)}
+      .cs-chapter{position:absolute;top:2.6cqw;left:3.2cqw;background:#14101fb3;color:#fff;font-weight:800;
+        font-size:clamp(10px,2.9cqw,14px);border-radius:99px;padding:.8cqw 3cqw}
+      .cs-preview-title{position:absolute;left:3.6cqw;bottom:2.8cqw;color:#fff;font-weight:900;
+        font-size:clamp(17px,5.6cqw,28px);letter-spacing:.04em;text-shadow:0 2px 14px #0009}
+      .cs-preview-title s{color:#ffffffb8;text-decoration-thickness:.09em}
+      .cs-timecode{position:absolute;right:3.2cqw;bottom:3cqw;color:#ffffffd9;font:700 clamp(10px,2.9cqw,14px)/1 Arial,sans-serif;
+        font-variant-numeric:tabular-nums}
+      .cs-timeline{position:relative;background:#262040;border-radius:3cqw;padding:2.4cqw 3.2cqw 2.8cqw}
+      .cs-clips{display:flex;gap:1.6cqw}
+      .cs-clip{flex:1;border-radius:1.8cqw;padding:1.7cqw 2.4cqw;color:#fff;font-weight:800;
+        font-size:clamp(10.5px,3.1cqw,15.5px);white-space:nowrap;overflow:hidden}
+      .cs-clip.c1{background:#5b4a9e}.cs-clip.c2{background:#7a5fd0}.cs-clip.c3{background:#9a7fe0}
+      .cs-subtitle-track{display:flex;align-items:center;gap:2.4cqw;margin-top:2.2cqw}
+      .cs-subtitle{flex:1;background:#3a3358;color:#cfc8ee;border-radius:1.8cqw;padding:1.7cqw 2.6cqw;
+        font-size:clamp(10px,2.9cqw,14px);font-weight:700}
+      .cs-subtitle-fix{display:inline-flex;align-items:center;gap:1.2cqw;color:#b9f0d2;font-weight:800;
+        font-size:clamp(10px,2.9cqw,14px);white-space:nowrap}
+      .cs-subtitle-fix svg{width:3.8cqw;height:3.8cqw;max-width:18px;max-height:18px}
+      .cs-playhead{position:absolute;top:1.6cqw;bottom:1.6cqw;width:2.5px;border-radius:2px;background:#ffb37a;
+        box-shadow:0 0 8px #ffb37a;left:1%}
+      .cs-export{margin-top:auto;display:flex;align-items:center;gap:3.4cqw;flex-wrap:nowrap}
+      .cs-export-label,.cs-export-done{font-weight:800;font-size:clamp(12px,3.6cqw,18px);color:#372a5e;white-space:nowrap}
+      .cs-export-label b{font-variant-numeric:tabular-nums;color:var(--cs-accent)}
+      .cs-export-done{display:inline-flex;align-items:center;gap:1.4cqw;color:var(--cs-accent)}
+      .cs-export-done svg{width:4.4cqw;height:4.4cqw;max-width:21px;max-height:21px}
+      .cs-export-meter{flex:1;min-width:0;background:#e9e3fa}
+      /* chat */
+      .cs-app-chat{background:#a9cabe}
+      .cs-app-chat .cs-head{background:#fff}
+      .cs-chat-body{gap:2.4cqw;justify-content:flex-start;overflow-y:auto;scrollbar-width:none;scroll-behavior:smooth}
+      .cs-chat-body::-webkit-scrollbar{display:none}
+      .cs-msg{align-self:flex-start;max-width:80%;background:#fff;border-radius:3.8cqw;border-top-left-radius:1.2cqw;
+        padding:2cqw 3.2cqw;font-size:clamp(12px,3.6cqw,17.5px);line-height:1.55;color:#17302a;
+        box-shadow:0 1px 3px #173f3326;font-weight:600}
+      .cs-msg.self{align-self:flex-end;background:#8fe38b;border-radius:3.8cqw;border-top-right-radius:1.2cqw}
+      .cs-who{display:block;font-size:clamp(9.5px,2.6cqw,12.5px);color:#5b7a6e;font-weight:700;margin-bottom:.5cqw}
+      .cs-dots{display:inline-flex;gap:1.4cqw;padding:.8cqw 0}
+      .cs-dots i{width:1.9cqw;height:1.9cqw;max-width:9px;max-height:9px;border-radius:50%;background:#7d9a8e}
+      @media(prefers-reduced-motion:no-preference){
+        .cs-typing.on .cs-dots i{animation:csDot 1s ease-in-out infinite}
+        .cs-typing.on .cs-dots i:nth-child(2){animation-delay:.15s}
+        .cs-typing.on .cs-dots i:nth-child(3){animation-delay:.3s}
+        @keyframes csDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-.9cqw);opacity:1}}
+      }
+      .cs-memo{align-self:stretch;background:#fff;border:2px solid var(--cs-accent);border-radius:3.4cqw;
+        padding:2.6cqw 3.6cqw;display:flex;flex-direction:column;gap:1.5cqw;box-shadow:0 2cqw 5cqw #173f3326}
+      .cs-memo-title{display:flex;align-items:center;gap:2.2cqw;font-weight:900;color:#0d3d33;
+        font-size:clamp(13px,4cqw,19px)}
+      .cs-memo-mark{width:6.4cqw;height:6.4cqw;max-width:31px;max-height:31px;border-radius:50%;
+        background:var(--cs-accent);color:#fff;display:grid;place-items:center;font-size:clamp(12px,3.6cqw,17px);flex:none}
+      .cs-memo-row{display:flex;align-items:center;gap:2cqw;font-weight:700;color:#244e44;
+        font-size:clamp(11.5px,3.5cqw,17px);line-height:1.45}
+      .cs-memo-row svg{width:4.2cqw;height:4.2cqw;max-width:20px;max-height:20px;color:var(--cs-accent);flex:none}
+      @media(max-width:760px){.case-stage{aspect-ratio:4/5.2}}
+      @media(prefers-reduced-motion:reduce){
+        .cs-bar{display:none}
+        .case-stage [data-at]{transition:none}
+      }
       /* The fine line tracks the visible page, including expanded answers. */
       .site-header::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;pointer-events:none;
         background:linear-gradient(90deg,#006d60,#11b89e);transform-origin:left;transform:scaleX(var(--read,0))}
@@ -1525,8 +1696,7 @@
             <div class="sh-shade"></div>
             <div class="sh-endfade" aria-hidden="true"></div>
           </div>
-          <span class="sh-scrub-note">スクロールで動画が進みます</span>
-          <div class="wrap sh-ui">
+                    <div class="wrap sh-ui">
             <div class="sh-copy-main">
               <h1>Museに頼めば、<br /><span class="hl">毎日</span>が動き出す。</h1>
               <p class="sh-kana">旅の計画も、メールの下書きも。<br>あなたのAIアシスタント、Muse（ミューズ）。</p>
@@ -1553,14 +1723,11 @@
             <div class="request">
               <svg aria-hidden="true"><use href="#i-quote"/></svg>
               <p>週末、京都に一泊したい。<br>紅葉も甘いものも楽しめる旅にして。</p>
-              <span class="request-like" role="img" aria-label="Museが「いいね」でリアクション">
-                <img src="assets/muse.jpg" alt="" width="23" height="23" loading="lazy">👍
-              </span>
             </div>
             <svg class="trail" viewBox="0 0 180 132" aria-hidden="true">
               <path d="M2 120C31 140 112 84 77 71 37 57 50 145 136 49" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" stroke-dasharray="3 6"/>
-              <path d="M119 29 173 9 150 62 142 41Z" fill="#ffbf54" stroke="#67411a" stroke-width="2" stroke-linejoin="round"/>
-              <path d="m173 9-31 32-5 11-2-15Z" fill="#fff0cf" stroke="#67411a" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M119 29 173 9 150 62 142 41Z" fill="#e7f4f0" stroke="#00806c" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m173 9-31 32-5 11-2-15Z" fill="#ffffff" stroke="#00806c" stroke-width="1.7" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="trip" id="how">
@@ -1570,7 +1737,7 @@
                 <div class="trip-caption"><small>KYOTO &nbsp; / &nbsp; 1泊2日</small><h3>秋の京都さんぽ</h3></div>
                 <svg class="stamp" viewBox="0 0 88 88" aria-hidden="true">
                   <g fill="none" stroke="currentColor" stroke-width="1.6">
-                    <circle cx="44" cy="44" r="41"/><circle cx="44" cy="44" r="37" stroke-dasharray="1 2"/>
+                    <circle cx="44" cy="44" r="41"/><circle cx="44" cy="44" r="36"/>
                     <path d="M16 46h5m46 0h5M26 34q18 5 36 0m-34 4q16 4 32 0M28 45h32m-24-6-2 19m5-18-1 18m13-19 2 19m-5-18 1 18M29 58h30M43 40v5m2-5v5" stroke-width="2.5"/>
                     <path id="stamp-top" stroke="none" d="M16 45a28 28 0 0 1 56 0"/>
                     <path id="stamp-bottom" stroke="none" d="M10 42a34 34 0 0 0 68 0"/>
@@ -1642,7 +1809,7 @@
 
           <article class="moment" id="morning" role="tabpanel" aria-labelledby="life">
             <div class="scene-photo">
-              <img decoding="async" src="assets/morning.jpg" alt="ソファでスマホをチェックする女性" loading="lazy">
+              <img decoding="async" src="assets/morning.jpg" alt="明るい部屋でスマートフォンを見る女性" loading="lazy">
               <div class="scene-caption">
                 <span class="handtime" aria-hidden="true">7:00 AM</span>
                 <h3>今日の予定と天気、<br>まとめて教えて。</h3>
@@ -1653,12 +1820,13 @@
                 <img decoding="async" src="assets/muse.jpg" alt="" width="58" height="58" loading="lazy">
                 <div><strong>Muse</strong><p>10時から駅前で打ち合わせです。<br>午後は雨の予報です。出かける前に<br>折りたたみ傘をお忘れなく。</p></div>
               </div>
+              <div class="scene-card"><h4>今日のまとめ</h4><ul><li><b>10:00</b><span>駅前で打ち合わせ</span></li><li><b>午後</b><span>雨の予報・折りたたみ傘</span></li></ul></div>
               <button type="button" class="btn btn-outline" data-consult="予定管理">予定管理について相談する <span class="arr">→</span></button>
             </div>
           </article>
           <article class="moment" id="afternoon" role="tabpanel" aria-labelledby="work" hidden>
             <div class="scene-photo">
-              <img decoding="async" src="assets/desk.jpg" alt="パソコンを開いて仕事をする男性" loading="lazy">
+              <img decoding="async" src="assets/desk.jpg" alt="オフィスでノートパソコンに向かう女性" loading="lazy">
               <div class="scene-caption">
                 <span class="handtime" aria-hidden="true">1:00 PM</span>
                 <h3>急ぎのメールだけ、<br>返信を用意して。</h3>
@@ -1669,12 +1837,13 @@
                 <img decoding="async" src="assets/muse.jpg" alt="" width="58" height="58" loading="lazy">
                 <div><strong>Muse</strong><p>今日の締め切りは日程調整の1件です。<br>水曜の午後が空いていたので、<br>返信を下書きしました。</p></div>
               </div>
+              <div class="scene-card"><h4>返信の下書き</h4><ul><li><b>締め切り</b><span>日程調整の1件</span></li><li><b>候補</b><span>水曜の午後が空いています</span></li></ul></div>
               <button type="button" class="btn btn-outline" data-consult="メール">メールについて相談する <span class="arr">→</span></button>
             </div>
           </article>
           <article class="moment" id="evening" role="tabpanel" aria-labelledby="shopping" hidden>
             <div class="scene-photo">
-              <img decoding="async" src="assets/shopping.jpg" alt="ノートパソコンで商品を比べる女性" loading="lazy">
+              <img decoding="async" src="assets/shopping.jpg" alt="自宅でノートパソコンを見ながら、カードを手にネットで買い物をする女性" loading="lazy">
               <div class="scene-caption">
                 <span class="handtime" aria-hidden="true">8:00 PM</span>
                 <h3>通勤用の軽い水筒、<br>どれがいいかな？</h3>
@@ -1685,6 +1854,7 @@
                 <img decoding="async" src="assets/muse.jpg" alt="" width="58" height="58" loading="lazy">
                 <div><strong>Muse</strong><p>軽さを優先するなら、重さ150gの<br>350mLボトルがよさそうです。<br>色は白と黒から選べます。</p></div>
               </div>
+              <div class="scene-card"><h4>候補の条件</h4><ul><li><b>重さ</b><span>150g</span></li><li><b>容量</b><span>350mL・白と黒から選択</span></li></ul></div>
               <button type="button" class="btn btn-outline" data-consult="買い物">買い物について相談する <span class="arr">→</span></button>
             </div>
           </article>
@@ -1697,7 +1867,7 @@
           <div class="x-directory">
             <div class="chapter"><span>03</span>みんなの使い方</div>
             <h2 class="display" id="x-heading">Xで見つけた<br><em>Museの活用例</em></h2>
-            <p class="x-hint">再現動画 5件<a href="#x-gallery">投稿 32件 ↓</a><span class="swipe-hint">横にスワイプ →</span></p>
+            <p class="x-hint">再現デモ 5件<a href="#x-gallery">投稿 32件 ↓</a><span class="swipe-hint">横にスワイプ →</span></p>
             <div class="x-picker" role="group" aria-label="Xの投稿を選ぶ">
               <button type="button" aria-controls="xp-1" aria-pressed="true" aria-label="電話営業の投稿">
                 <svg aria-hidden="true"><use href="#xp-call"/></svg><span class="xp-long">電話営業</span><span class="xp-short">営業</span><svg aria-hidden="true"><use href="#xp-arrow"/></svg>
@@ -1732,19 +1902,44 @@
                 </a>
                 <h3 id="xp-h1">求人企業に電話し、面談を設定</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/call.mp4" data-poster="assets/cases/call.webp" poster="assets/cases/call.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。求人の更新順に電話し、介護施設の採用担当者と火曜14時の面談を設定。元動画の途中経過は架電12件、接続7件、トス獲得2件、アポ成立1件。"></video>
-                  <div class="clip-controls">
-                    <button class="clip-toggle" type="button" aria-label="再現動画を再生">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
-                    </button>
-                    <input class="clip-seek" type="range" aria-label="再生位置" min="0" max="16" step="0.1" value="0">
-                    <span class="clip-length" aria-hidden="true">0:00 / 0:16</span>
+                  <div class="case-stage cs-call" data-case="call" data-duration="8" data-poster="assets/cases/call.webp" role="group" aria-label="再現デモ。求人の更新順に電話し、介護施設の採用担当者と火曜14時の面談を設定。途中経過は架電12件、接続7件、トス獲得2件、アポ成立1件。">
+                  <div class="cs-app" aria-hidden="true">
+                    <div class="cs-head">
+                      <span class="cs-ico"><svg aria-hidden="true"><use href="#xp-call"/></svg></span>
+                      <span><span class="cs-appname">TalkBase</span><span class="cs-appsub">架電結果</span></span>
+                      
+                    </div>
+                    <div class="cs-body">
+                      <div class="cs-appt" data-at="4.7">
+                        <span class="cs-appt-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+                        <span class="cs-appt-main"><strong>火曜 14:00</strong><span>採用担当者と面談</span></span>
+                        <span class="cs-appt-side"><b>アポ成立</b><span>介護施設 A社</span></span>
+                      </div>
+                      <div class="cs-progress" data-at="0.3">
+                        <div class="cs-progress-label"><span>候補86社のうち</span><span><b data-count-to="12" data-at="0.5" data-dur="3.6">12</b>社に架電</span></div>
+                        <div class="cs-meter"><i data-fill-to="14" data-at="0.5" data-dur="3.6"></i></div>
+                      </div>
+                      <div class="cs-tiles">
+                        <div class="cs-tile" data-at="0.4"><b data-count-to="12" data-at="0.5" data-dur="3.6">12</b><span>架電済み</span></div>
+                        <div class="cs-tile" data-at="0.8"><b data-count-to="7" data-at="1.1" data-dur="2.8">7</b><span>接続</span></div>
+                        <div class="cs-tile" data-at="1.2"><b data-count-to="2" data-at="2.2" data-dur="1.8">2</b><span>トス獲得</span></div>
+                        <div class="cs-tile hot" data-at="4.7"><b data-count-to="1" data-at="4.7" data-dur="0.4">1</b><span>アポ成立</span></div>
+                      </div>
+                    </div>
                   </div>
-                  <p class="clip-error" hidden>動画を再生できません。元の投稿をご覧ください。</p>
+                  <div class="cs-bar">
+                    <button class="cs-toggle" type="button" aria-label="電話営業の画面デモを再生">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+                      <span class="cs-toggle-label">再生</span>
+                    </button>
+                    <span class="cs-track" aria-hidden="true"><i class="cs-fill"></i></span>
+                    <span class="cs-clock" aria-hidden="true">0:00 / 0:08</span>
+                  </div>
+                  </div>
                 </div>
                 <div class="xp-results">
                   <span class="xp-context">
-                    <small>元動画の途中経過</small>
+                    <small>結果</small>
                     <span class="xp-stat" data-cue="1.7">候補86社のうち</span><span class="xp-stat" data-cue="6.25">12社に電話</span>
                   </span>
                   <span class="xp-stat xp-outcome" data-cue="12.3"><small>アポ成立</small><strong><b>1</b>件</strong></span>
@@ -1766,15 +1961,52 @@
                 </a>
                 <h3 id="xp-h2">作業の延長を翌日の予定に反映</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/timer.mp4" data-poster="assets/cases/timer.webp" poster="assets/cases/timer.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。提案資料づくりを25分から40分に延長して完了を記録。翌朝のメール返信も9時25分から9時40分へ変更。"></video>
-                  <div class="clip-controls">
-                    <button class="clip-toggle" type="button" aria-label="再現動画を再生">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
-                    </button>
-                    <input class="clip-seek" type="range" aria-label="再生位置" min="0" max="16" step="0.1" value="0">
-                    <span class="clip-length" aria-hidden="true">0:00 / 0:16</span>
+                  <div class="case-stage cs-timer" data-case="timer" data-duration="8" data-poster="assets/cases/timer.webp" role="group" aria-label="再現デモ。提案資料づくりを25分から40分に延長して完了を記録。翌朝のメール返信も9時25分から9時40分へ変更。">
+                  <div class="cs-app" aria-hidden="true">
+                    <div class="cs-head">
+                      <span class="cs-ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>
+                      <span><span class="cs-appname">作業タイマー</span><span class="cs-appsub">今日の予定</span></span>
+                      
+                    </div>
+                    <div class="cs-body">
+                      <div class="cs-timer-row">
+                        <div class="cs-ring">
+                          <svg viewBox="0 0 100 100" aria-hidden="true">
+                            <circle class="cs-ring-bg" cx="50" cy="50" r="44" pathLength="100"/>
+                            <circle class="cs-ring-fg" cx="50" cy="50" r="44" pathLength="100" data-ring-to="100" data-at="0.4" data-dur="4.8"/>
+                          </svg>
+                          <div class="cs-ring-center">
+                            <strong><span data-at="0" data-off="3.1">25</span><span data-at="3.1">40</span><small>分</small></strong>
+                            <span data-at="0" data-off="5.4">提案資料づくり</span>
+                            <span class="cs-done-label" data-at="5.4">完了 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+                          </div>
+                        </div>
+                        <div class="cs-side">
+                          <div class="cs-task" data-at="0.3">
+                            <span class="cs-task-name">提案資料づくり</span>
+                            <span class="cs-task-meta">25分の予定</span>
+                            <span class="cs-badge" data-at="3.1">+15分 延長</span>
+                          </div>
+                          <div class="cs-schedule" data-at="5.8">
+                            <span class="cs-schedule-label">翌朝の予定も自動で調整</span>
+                            <span class="cs-schedule-row"><span>メール返信</span>
+                              <span class="cs-time"><s data-at="0" data-off="6.6">9:25</s><b data-at="6.6">9:40</b></span>
+                            </span>
+                            <span class="cs-schedule-note" data-at="6.9">15分遅らせました</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <p class="clip-error" hidden>動画を再生できません。元の投稿をご覧ください。</p>
+                  <div class="cs-bar">
+                    <button class="cs-toggle" type="button" aria-label="予定管理の画面デモを再生">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+                      <span class="cs-toggle-label">再生</span>
+                    </button>
+                    <span class="cs-track" aria-hidden="true"><i class="cs-fill"></i></span>
+                    <span class="cs-clock" aria-hidden="true">0:00 / 0:08</span>
+                  </div>
+                  </div>
                 </div>
                 <div class="xp-results">
                   <span class="xp-context">
@@ -1800,15 +2032,43 @@
                 </a>
                 <h3 id="xp-h3">夕飯3日分の献立から食材を注文</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/basket.mp4" data-poster="assets/cases/basket.webp" poster="assets/cases/basket.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。鶏肉のトマト煮、豚肉とキャベツの蒸し煮、肉じゃがの材料6品を合計1,680円で注文。お届け予定は16時から18時。"></video>
-                  <div class="clip-controls">
-                    <button class="clip-toggle" type="button" aria-label="再現動画を再生">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
-                    </button>
-                    <input class="clip-seek" type="range" aria-label="再生位置" min="0" max="16" step="0.1" value="0">
-                    <span class="clip-length" aria-hidden="true">0:00 / 0:16</span>
+                  <div class="case-stage cs-basket" data-case="basket" data-duration="9" data-poster="assets/cases/basket.webp" role="group" aria-label="再現デモ。鶏肉のトマト煮、豚肉とキャベツの蒸し煮、肉じゃがの材料6品を合計1,680円で注文。お届け予定は16時から18時。">
+                  <div class="cs-app" aria-hidden="true">
+                    <div class="cs-head">
+                      <span class="cs-ico"><svg aria-hidden="true"><use href="#i-cart"/></svg></span>
+                      <span><span class="cs-appname">ネットスーパー</span><span class="cs-appsub">夕飯3日分の買い物かご</span></span>
+                      
+                    </div>
+                    <div class="cs-body">
+                      <div class="cs-menus">
+                        <span class="cs-menu" data-at="0.3">鶏肉のトマト煮</span>
+                        <span class="cs-menu" data-at="0.55">豚肉とキャベツの蒸し煮</span>
+                        <span class="cs-menu" data-at="0.8">肉じゃが</span>
+                      </div>
+                      <div class="cs-items">
+                        <div class="cs-item" data-at="0.90"><span class="cs-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="cs-item-name">鶏もも肉</span><span class="cs-item-tag">トマト煮</span></div>
+                        <div class="cs-item" data-at="1.45"><span class="cs-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="cs-item-name">トマト缶</span><span class="cs-item-tag">トマト煮</span></div>
+                        <div class="cs-item" data-at="2.00"><span class="cs-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="cs-item-name">豚バラ肉</span><span class="cs-item-tag">蒸し煮</span></div>
+                        <div class="cs-item" data-at="2.55"><span class="cs-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="cs-item-name">キャベツ</span><span class="cs-item-tag">蒸し煮</span></div>
+                        <div class="cs-item" data-at="3.10"><span class="cs-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="cs-item-name">じゃがいも</span><span class="cs-item-tag">肉じゃが</span></div>
+                        <div class="cs-item" data-at="3.65"><span class="cs-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="cs-item-name">にんじん</span><span class="cs-item-tag">肉じゃが</span></div>
+                      </div>
+                      <div class="cs-total" data-at="4.4">
+                        <span class="cs-total-main"><small>合計（材料6品）</small><strong><b data-count-to="1680" data-count-format="comma" data-at="4.4" data-dur="1.6">1,680</b>円</strong></span>
+                        <span class="cs-total-side"><span class="cs-delivery" data-at="6.2">お届け 16:00–18:00</span>
+                        <span class="cs-ordered" data-at="7.0">注文完了 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span></span>
+                      </div>
+                    </div>
                   </div>
-                  <p class="clip-error" hidden>動画を再生できません。元の投稿をご覧ください。</p>
+                  <div class="cs-bar">
+                    <button class="cs-toggle" type="button" aria-label="食材の買い物の画面デモを再生">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+                      <span class="cs-toggle-label">再生</span>
+                    </button>
+                    <span class="cs-track" aria-hidden="true"><i class="cs-fill"></i></span>
+                    <span class="cs-clock" aria-hidden="true">0:00 / 0:09</span>
+                  </div>
+                  </div>
                 </div>
                 <div class="xp-results">
                   <span class="xp-context">
@@ -1834,15 +2094,46 @@
                 </a>
                 <h3 id="xp-h4">動画を編集し、字幕まで修正</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/studio.mp4" data-poster="assets/cases/studio.webp" poster="assets/cases/studio.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。祇園の風景を3章に構成。編集画面で「夜の京都」を「秋の祇園」に直し、人が確認して6分の動画を書き出します。"></video>
-                  <div class="clip-controls">
-                    <button class="clip-toggle" type="button" aria-label="再現動画を再生">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
-                    </button>
-                    <input class="clip-seek" type="range" aria-label="再生位置" min="0" max="16" step="0.1" value="0">
-                    <span class="clip-length" aria-hidden="true">0:00 / 0:16</span>
+                  <div class="case-stage cs-studio" data-case="studio" data-duration="9" data-poster="assets/cases/studio.webp" role="group" aria-label="再現デモ。祇園の風景を3章に構成。編集画面で「夜の京都」を「秋の祇園」に直し、人が確認して6分の動画を書き出します。">
+                  <div class="cs-app" aria-hidden="true">
+                    <div class="cs-head">
+                      <span class="cs-ico"><svg aria-hidden="true"><use href="#xp-film"/></svg></span>
+                      <span><span class="cs-appname">動画編集</span><span class="cs-appsub">祇園の風景 · 全3章</span></span>
+                      
+                    </div>
+                    <div class="cs-body">
+                      <div class="cs-preview">
+                        <span class="cs-sun" aria-hidden="true"></span>
+                        <span class="cs-mountains" aria-hidden="true"></span>
+                        <span class="cs-chapter" data-at="0" data-off="2.6">第1章</span>
+                        <span class="cs-chapter" data-at="2.6" data-off="4.6">第2章</span>
+                        <span class="cs-chapter" data-at="4.6">第3章</span>
+                        <span class="cs-preview-title"><s data-at="0" data-off="5.2">夜の京都</s><b data-type-text="秋の祇園" data-at="5.2" data-dur="0.9">秋の祇園</b></span>
+                        <span class="cs-timecode">06:00</span>
+                      </div>
+                      <div class="cs-timeline" data-at="0.3">
+                        <div class="cs-clips">
+                          <span class="cs-clip c1">第1章</span><span class="cs-clip c2">第2章</span><span class="cs-clip c3">第3章</span>
+                        </div>
+                        <div class="cs-subtitle-track"><span class="cs-subtitle">字幕</span><span class="cs-subtitle-fix" data-at="6.3">1か所修正 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span></div>
+                        <i class="cs-playhead" data-playhead-from="1" data-playhead-to="99" data-at="0.4" data-dur="6.2"></i>
+                      </div>
+                      <div class="cs-export" data-at="6.8">
+                        <span class="cs-export-label" data-at="0" data-off="8.2">書き出し中… <b data-count-to="100" data-count-suffix="%" data-at="6.8" data-dur="1.3">100%</b></span>
+                        <span class="cs-export-done" data-at="8.2">完成 · 6分の動画 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+                        <span class="cs-meter cs-export-meter"><i data-fill-to="100" data-at="6.8" data-dur="1.3"></i></span>
+                      </div>
+                    </div>
                   </div>
-                  <p class="clip-error" hidden>動画を再生できません。元の投稿をご覧ください。</p>
+                  <div class="cs-bar">
+                    <button class="cs-toggle" type="button" aria-label="動画制作の画面デモを再生">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+                      <span class="cs-toggle-label">再生</span>
+                    </button>
+                    <span class="cs-track" aria-hidden="true"><i class="cs-fill"></i></span>
+                    <span class="cs-clock" aria-hidden="true">0:00 / 0:09</span>
+                  </div>
+                  </div>
                 </div>
                 <div class="xp-results">
                   <span class="xp-context">
@@ -1868,15 +2159,39 @@
                 </a>
                 <h3 id="xp-h5">グループLINEで集合場所を整理</h3>
                 <div class="case-film">
-                  <video data-src="assets/cases/chat.mp4" data-poster="assets/cases/chat.webp" poster="assets/cases/chat.webp" playsinline muted preload="none" width="960" height="720" aria-label="再現例。グループLINEに招いたMuseが集合する改札を確認。土曜14時に京都駅中央口、夕食の予約はゆいさんとメモにまとめて共有。"></video>
-                  <div class="clip-controls">
-                    <button class="clip-toggle" type="button" aria-label="再現動画を再生">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
-                    </button>
-                    <input class="clip-seek" type="range" aria-label="再生位置" min="0" max="16" step="0.1" value="0">
-                    <span class="clip-length" aria-hidden="true">0:00 / 0:16</span>
+                  <div class="case-stage cs-chat" data-case="chat" data-duration="8" data-poster="assets/cases/chat.webp" role="group" aria-label="再現デモ。グループLINEに招いたMuseが集合する改札を確認。土曜14時に京都駅中央口、夕食の予約はゆいさんとメモにまとめて共有。">
+                  <div class="cs-app cs-app-chat" aria-hidden="true">
+                    <div class="cs-head">
+                      <span class="cs-ico"><svg aria-hidden="true"><use href="#i-talk"/></svg></span>
+                      <span><span class="cs-appname">グループLINE</span><span class="cs-appsub">京都旅行の相談</span></span>
+                      
+                    </div>
+                    <div class="cs-body cs-chat-body">
+                      <span class="cs-date">今日</span>
+                      <div class="cs-msg" data-at="0.3"><span class="cs-who">友だち</span>来週の京都旅行、楽しみだね</div>
+                      <div class="cs-msg self" data-at="1.0">天気も良さそうだね</div>
+                      <div class="cs-msg" data-at="1.7"><span class="cs-who">友だち</span>土曜の京都、集合はどこにする？</div>
+                      <div class="cs-msg self" data-at="2.5">京都駅が分かりやすいかな</div>
+                      <div class="cs-msg" data-at="3.3"><span class="cs-who">ゆいさん</span>14時でどう？夕食の予約は私がするね</div>
+                      <div class="cs-msg cs-typing" data-at="4.1" data-off="5.2"><span class="cs-who">Muse</span><span class="cs-dots"><i></i><i></i><i></i></span></div>
+                      <div class="cs-memo" data-at="5.2">
+                        <span class="cs-memo-title"><span class="cs-memo-mark">M</span>Museがまとめました</span>
+                        <span class="cs-memo-row" data-at="5.6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>土曜 14時 · 京都駅中央口に集合</span>
+                        <span class="cs-memo-row" data-at="6.1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>夕食の予約：ゆいさん</span>
+                        <span class="cs-memo-row" data-at="6.6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>メモにまとめて共有しました</span>
+                      </div>
+                    </div>
+                    <div class="cs-inputbar"><span class="cs-input-plus">+</span><span class="cs-input-field">メッセージを入力</span><span class="cs-input-send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l2.6 6.9L16 12l-10 1.5z"/></svg></span></div>
                   </div>
-                  <p class="clip-error" hidden>動画を再生できません。元の投稿をご覧ください。</p>
+                  <div class="cs-bar">
+                    <button class="cs-toggle" type="button" aria-label="グループLINEの画面デモを再生">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+                      <span class="cs-toggle-label">再生</span>
+                    </button>
+                    <span class="cs-track" aria-hidden="true"><i class="cs-fill"></i></span>
+                    <span class="cs-clock" aria-hidden="true">0:00 / 0:09</span>
+                  </div>
+                  </div>
                 </div>
                 <div class="xp-results">
                   <span class="xp-context">
@@ -1917,7 +2232,7 @@
           <div class="gallery-header">
             <div>
               <h2 id="gallery-title" class="display">実際の画面で見る<em>活用例</em></h2>
-              <p>Xの投稿をそのままの形で紹介しています。カードを押すと、画像や頼み方の例を詳しく見られます。</p>
+              <p>実際に使っている人の事例を、見どころと頼み方に整理しました。カードを押すと、画面や元の投稿を詳しく見られます。</p>
             </div>
             <div class="gallery-filters" role="group" aria-label="投稿を絞り込む">
               <button type="button" aria-pressed="true">すべて</button>
@@ -1927,38 +2242,49 @@
               <button type="button" aria-pressed="false">趣味</button>
             </div>
           </div>
-          <div class="gallery-grid"></div>
+          <div class="gallery-viewport" aria-label="活用例カルーセル。ドラッグで動かせます">
+            <div class="gallery-track"></div>
+          </div>
           <template id="gallery-card">
             <article class="gallery-card">
-              <button type="button" class="xp-open" aria-haspopup="dialog">
-                <span class="xp-head">
-                  <img class="xp-avatar" alt="" loading="lazy" decoding="async">
-                  <span class="xp-who"><b class="xp-name"></b><span class="xp-meta"></span></span>
-                  <span class="gallery-category"></span>
-                </span>
-                <span class="xp-text"></span>
-                <span class="xp-media">
+              <button type="button" class="case-open" aria-haspopup="dialog">
+                <span class="case-media">
                   <img alt="" loading="lazy" decoding="async">
-                  <span class="gallery-media"></span>
+                  <span class="case-media-badge"></span>
+                  <span class="case-media-empty" aria-hidden="true"><span class="case-cover-icon"></span><span class="case-media-topic"></span></span>
+                </span>
+                <span class="case-body">
+                  <span class="case-kicker"><span class="gallery-category"></span><span class="case-topic"></span></span>
+                  <span class="case-title"></span>
+                  <span class="case-desc"></span>
+                  <span class="case-prompt"><span class="case-prompt-label">頼み方の例</span><span class="case-prompt-bubble"><span class="case-prompt-text"></span></span></span>
                 </span>
               </button>
-              <span class="xp-actions" aria-hidden="true"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 4.42-3.584 8-8.005 8H8.756l-4.997 4.997v-5.879C2.32 15.576 1.751 12.966 1.751 10zM7.64 7.6c-.717 0-1.31.593-1.31 1.31 0 .717.593 1.31 1.31 1.31.717 0 1.31-.593 1.31-1.31 0-.717-.593-1.31-1.31-1.31zm5.61 0c-.717 0-1.31.593-1.31 1.31 0 .717.593 1.31 1.31 1.31.717 0 1.31-.593 1.31-1.31 0-.717-.593-1.31-1.31-1.31zm5.61 0c-.717 0-1.31.593-1.31 1.31 0 .717.593 1.31 1.31 1.31.717 0 1.31-.593 1.31-1.31 0-.717-.593-1.31-1.31-1.31z"/></svg><b></b></span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg><b></b></span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.884 13.19c-.351.69-1.365 2.378-3.015 3.71-1.651 1.332-3.986 2.61-6.869 2.61-5.715 0-9-4.49-9-9.01 0-2.755 2.245-5 5-5 1.959 0 3.104.886 4 2.008.896-1.122 2.041-2.008 4-2.008 2.755 0 5 2.245 5 5 0 .562-.144 1.54-.116 1.689zM12 21.504c-3.76 0-6.5-2.122-8.137-4.01C2.223 15.606.5 12.991.5 10.5.5 6.962 3.338 4 6.5 4c2.203 0 3.79 1.292 5.5 3.196C13.71 5.292 15.297 4 17.5 4c3.162 0 6 2.962 6 6.5 0 2.49-1.723 5.106-3.363 6.994-1.637 1.888-4.377 4.01-8.137 4.01z"/></svg><b></b></span><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg><b></b></span></span>
-              <a class="xp-source" target="_blank" rel="noopener noreferrer">元投稿を見る <svg aria-hidden="true"><use href="#xp-link"/></svg></a>
+              <footer class="case-credit">
+                <span class="case-credit-main">
+                  <img class="case-avatar" alt="" loading="lazy" decoding="async">
+                  <span class="case-who"><b class="case-name"></b><span class="case-meta"></span></span>
+                </span>
+                <span class="case-credit-row">
+                  <span class="case-counts" aria-hidden="true"></span>
+                  <a class="case-source" target="_blank" rel="noopener noreferrer">元投稿<svg aria-hidden="true"><use href="#xp-link"/></svg></a>
+                </span>
+              </footer>
             </article>
           </template>
-          <div class="gallery-pages">
-            <button type="button" aria-label="前の4件"><svg aria-hidden="true"><use href="#xp-arrow"/></svg>前へ</button>
+          <div class="gallery-status">
             <span role="status" aria-atomic="true"></span>
-            <button type="button" aria-label="次の4件">次へ<svg aria-hidden="true"><use href="#xp-arrow"/></svg></button>
+            <span class="gallery-drag-hint" aria-hidden="true">ドラッグ／スワイプで動かせます</span>
           </div>
         </div>
       </section>
 
       <section class="questions" id="faq" aria-labelledby="faq-title">
         <div class="wrap faq-in">
-          <div>
+          <div class="faq-side">
             <div class="chapter"><span>04</span>FAQ</div>
             <h2 class="display" id="faq-title">よくある質問</h2>
+            <img src="assets/muse.jpg" alt="" width="118" height="118" loading="lazy">
           </div>
           <div class="answers">
             <details>
@@ -1996,14 +2322,10 @@
             <div class="consult-chat">
               <div class="portrait" aria-hidden="true">
                 <span class="blink-face"><img decoding="async" width="200" height="200" src="assets/muse.jpg" alt="" loading="lazy"></span>
-                <svg class="spark-pair" viewBox="0 0 54 58">
-                  <use href="#i-spark" width="38" height="38" x="17" y="19"/>
-                  <use href="#i-spark" width="19" height="19" x="6" y="8"/>
-                </svg>
               </div>
               <div class="consult-bubble">
                 <strong>Muse</strong>
-                <div id="invite-response" role="status" aria-atomic="true">普段の作業を教えてください。あなたに合った頼み方を一緒に考えましょう。</div>
+                <div id="invite-response" role="status" aria-atomic="true">普段の作業を教えてください。<br>あなたに合った頼み方を一緒に考えましょう。</div>
                 <span class="muse-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               </div>
             </div>
@@ -2079,7 +2401,7 @@
               </article>
             </div>
             <aside class="cat-side">
-              <figure class="cat-photo"><img decoding="async" src="assets/life.jpg" alt="ソファでくつろぎながら、コーヒーを片手にスマートフォンを見る女性" width="1920" height="1134" loading="lazy" /></figure>
+              <figure class="cat-photo"><img decoding="async" src="assets/life.jpg" alt="朝の食卓でスマートフォンを見る女性" width="1200" height="627" loading="lazy" /></figure>
               <div class="cat-gets">
                 <h3>任せるときのポイント</h3>
                 <ul>
@@ -2140,7 +2462,7 @@
               </article>
             </div>
             <aside class="cat-side">
-              <figure class="cat-photo"><img decoding="async" src="assets/desk.jpg" alt="資料を読みながら、ノートパソコンで作業する男性" width="1024" height="682" loading="lazy" /></figure>
+              <figure class="cat-photo"><img decoding="async" src="assets/desk.jpg" alt="オフィスでノートパソコンに向かう女性" width="1125" height="750" loading="lazy" /></figure>
               <div class="cat-gets">
                 <h3>任せるときのポイント</h3>
                 <ul>
@@ -2529,7 +2851,7 @@
           <a href="#faq">FAQ</a>
         </nav>
         <p class="foot-note">
-          本ページは、パーソナルAIエージェント「Muse」の機能紹介ページです。Xの投稿画像と動画のサムネイルは各投稿者のものです。再現動画や頼み方の例は本ページ用に作成しました。利用できる機能や連携先は環境によって異なります。
+          本ページは、パーソナルAIエージェント「Muse」の機能紹介ページです。Xの投稿画像と動画のサムネイルは各投稿者のものです。再現デモや頼み方の例は本ページ用に作成しました。利用できる機能や連携先は環境によって異なります。
         </p>
       </div>
     </footer>
@@ -2581,14 +2903,15 @@
             </figcaption>
           </figure>
           <div class="post-copy">
+            <p class="post-kicker"></p>
             <h2 id="post-title"></h2>
-            <p></p>
+            <p class="post-desc"></p>
             <blockquote class="post-text">
-              <h3>投稿本文</h3>
+              <h3>元の投稿</h3>
               <p></p>
             </blockquote>
             <div class="xp-try">
-              <h3>こんな頼み方から</h3>
+              <h3>頼み方の例</h3>
               <p></p>
             </div>
             <a class="text-link" target="_blank" rel="noopener noreferrer">Xで元の投稿を見る <svg aria-hidden="true"><use href="#xp-link"/></svg></a>
@@ -3733,13 +4056,13 @@
                 showAction(steps[i]);
                 timer = setTimeout(() => {
                   row.dataset.progress = "typing";
-                  stopWriting = typeMuseText(row.querySelector(".stop-name"),42,() => {
+                  stopWriting = typeMuseText(row.querySelector(".stop-name"),30,() => {
                     stopWriting = null;
                     row.dataset.progress = "done";
                     if (i + 1 === rows.length) finish(true);
                     else addStop(i + 1);
                   });
-                },i === 0 ? 760 : 560);
+                },i === 0 ? 430 : 340);
               }
               addStop(0);
             } else {
@@ -3753,8 +4076,8 @@
                     stopWriting = null;
                     finish(true);
                   });
-                },740);
-              },740);
+                },520);
+              },520);
             }
           }
           function reset() {
@@ -3890,7 +4213,6 @@
         const mobileLayout = matchMedia("(max-width:760px)");
         const peek = deck.querySelector(".x-peek");
         const thumbnail = peek.querySelector("img");
-        let showPosters = !("IntersectionObserver" in window);
         function updatePeek() {
           peek.hidden = !mobileLayout.matches;
           if (peek.hidden) return;
@@ -3903,7 +4225,7 @@
           const preview = peek.querySelector(".xp-results");
           preview.replaceChildren(...upcoming.querySelector(".xp-results").cloneNode(true).children);
           preview.querySelectorAll(".current").forEach(stat => stat.classList.remove("current"));
-          if (showPosters) thumbnail.src = upcoming.querySelector("video").dataset.poster;
+          thumbnail.src = upcoming.querySelector(".case-stage").dataset.poster;
         }
         mobileLayout.addEventListener("change",updatePeek);
         updatePeek();
@@ -3921,7 +4243,7 @@
           updatePeek();
           count.textContent = twoDigits(index + 1) + " / " + twoDigits(stories.length);
           count.setAttribute("aria-label", count.textContent + " " + stories[index].querySelector("h3").textContent);
-          if (clips[index].ended) clips[index].currentTime = 0;
+          stages[index].prepare();
           syncPlayback();
         }
         choices.forEach((btn,i) => {
@@ -3946,7 +4268,7 @@
         }
         deck.addEventListener("pointerdown",event => {
           swiped = false;
-          if (!event.isPrimary || event.button !== 0 || event.target.closest(".clip-seek")) return releaseDeck();
+          if (!event.isPrimary || event.button !== 0 || event.target.closest(".cs-toggle")) return releaseDeck();
           if (event.pointerType === "mouse" && !event.target.closest(".case-film,.x-peek")) return;
           start = event;
           event.target.setPointerCapture(event.pointerId);
@@ -3976,117 +4298,158 @@
             event.stopPropagation();
           }
         },true);
-        // Each short explainer is local. The original X post loads only on request.
+        // Interactive app-screen recreations. Each stage is a small timeline:
+        // elements carry data-at (seconds) and counters/bars interpolate.
         const noMotion = matchMedia("(prefers-reduced-motion: reduce)");
         const conserveData = navigator.connection?.saveData;
-        const clips = stories.map(story => story.querySelector("video"));
         const pausedByUser = new Set();
         let inView = !("IntersectionObserver" in window);
+        const clamp01 = v => Math.max(0, Math.min(1, v));
+        const easeOut = v => 1 - Math.pow(1 - v, 3);
 
-        function prepare(clip) {
-          if (!clip.poster) clip.poster = clip.dataset.poster;
-        }
-        function loadClip(clip) {
-          prepare(clip);
-          if (!clip.hasAttribute("src")) {
-            clip.preload = "metadata";
-            clip.src = clip.dataset.src;
-          }
-        }
-        function play(clip) {
-          loadClip(clip);
-          clip.play().catch(() => { /* Manual playback is available if autoplay is blocked. */ });
-        }
-        function syncPlayback() {
-          const ready = inView && !document.hidden && !document.querySelector("dialog[open]");
-          clips.forEach((clip,i) => {
-            if (!ready || i !== index) { clip.pause(); return; }
-            prepare(clip);
-            if (!noMotion.matches && !conserveData && !pausedByUser.has(clip) && !clip.ended && clip.paused) play(clip);
-          });
-        }
-        clips.forEach((clip,i) => {
-          const player = clip.closest(".case-film");
-          const button = player.querySelector(".clip-toggle");
-          const seek = player.querySelector(".clip-seek");
-          const clock = player.querySelector(".clip-length");
-          const name = choices[i].querySelector(".xp-long").textContent + "の再現動画";
-          // Keep the figures fixed and highlight each step as its scene plays.
-          const stats = [...stories[i].querySelectorAll(".xp-stat")];
-          let activeStat;
-          function highlightResult(time) {
-            const current = stats.filter(stat => time >= Number(stat.dataset.cue)).pop();
+        const stages = stories.map((story, i) => {
+          const el = story.querySelector(".case-stage");
+          const duration = Number(el.dataset.duration) || 8;
+          const button = el.querySelector(".cs-toggle");
+          const label = el.querySelector(".cs-toggle-label");
+          const fill = el.querySelector(".cs-fill");
+          const clock = el.querySelector(".cs-clock");
+          const name = choices[i].querySelector(".xp-long").textContent + "の画面デモ";
+          const timed = [...el.querySelectorAll("[data-at]")];
+          const counters = [...el.querySelectorAll("[data-count-to]")];
+          const bars = [...el.querySelectorAll("[data-fill-to]")];
+          const rings = [...el.querySelectorAll("[data-ring-to]")];
+          const heads = [...el.querySelectorAll("[data-playhead-to]")];
+          const typed = [...el.querySelectorAll("[data-type-text]")];
+          const stats = [...story.querySelectorAll(".xp-stat")];
+          let activeStat, t = 0, playing = false, ended = false, raf = 0, last = 0;
+          const timeLabel = s => Math.floor(s / 60) + ":" + twoDigits(Math.floor(s % 60));
+          function highlightResult() {
+            // xp-stat cues were authored against the old 16s films; scale them.
+            const scaled = t / duration * 16;
+            const current = stats.filter(stat => scaled >= Number(stat.dataset.cue)).pop();
             if (current === activeStat) return;
             activeStat?.classList.remove("current");
             activeStat = current;
             activeStat?.classList.add("current");
           }
-          function update() {
-            const playing = !clip.paused && !clip.ended;
-            button.classList.toggle("playing",playing);
-            button.setAttribute("aria-label",name + (playing ? "を一時停止" : clip.ended ? "をもう一度再生" : "を再生"));
+          function render() {
+            for (const node of timed) {
+              const at = Number(node.dataset.at), off = node.dataset.off;
+              node.classList.toggle("on", t >= at && (off === undefined || t < Number(off)));
+            }
+            for (const node of counters) {
+              const p = easeOut(clamp01((t - Number(node.dataset.at || 0)) / (Number(node.dataset.dur) || 1)));
+              const value = Math.round(Number(node.dataset.countTo) * p);
+              node.textContent = (node.dataset.countFormat === "comma" ? value.toLocaleString("ja-JP") : value)
+                + (node.dataset.countSuffix || "");
+            }
+            for (const node of bars) {
+              const p = easeOut(clamp01((t - Number(node.dataset.at || 0)) / (Number(node.dataset.dur) || 1)));
+              node.style.width = Number(node.dataset.fillTo) * p + "%";
+            }
+            for (const node of rings) {
+              const p = clamp01((t - Number(node.dataset.at || 0)) / (Number(node.dataset.dur) || 1));
+              node.style.strokeDashoffset = 100 - Number(node.dataset.ringTo) * p;
+            }
+            for (const node of heads) {
+              const p = clamp01((t - Number(node.dataset.at || 0)) / (Number(node.dataset.dur) || 1));
+              const from = Number(node.dataset.playheadFrom || 0);
+              node.style.left = from + (Number(node.dataset.playheadTo) - from) * p + "%";
+            }
+            for (const node of typed) {
+              const text = node.dataset.typeText;
+              const p = clamp01((t - Number(node.dataset.at || 0)) / (Number(node.dataset.dur) || 1));
+              node.textContent = text.slice(0, Math.round(text.length * p));
+            }
+            const chatBody = el.querySelector(".cs-chat-body");
+            if (chatBody) {
+              const step = timed.filter(node => node.classList.contains("on")).length;
+              if (step !== stage._chatStep) {
+                stage._chatStep = step;
+                chatBody.scrollTo({top: step ? chatBody.scrollHeight : 0,
+                  behavior: noMotion.matches ? "auto" : "smooth"});
+              }
+            }
+            fill.style.width = 100 * t / duration + "%";
+            clock.textContent = timeLabel(t) + " / " + timeLabel(duration);
+            highlightResult();
+            button.classList.toggle("playing", playing);
+            label.textContent = playing ? "一時停止" : ended ? "もう一度" : t > 0 ? "再生" : "再生";
+            button.setAttribute("aria-label", name + (playing ? "を一時停止" : ended ? "をもう一度再生" : "を再生"));
           }
-          update();
-          for (const type of ["play","pause","ended"]) clip.addEventListener(type,update);
-          seek.setAttribute("aria-label",name + "の再生位置");
-          const timeLabel = t => Math.floor(t / 60) + ":" + twoDigits(Math.floor(t % 60));
-          function progress(current) {
-            highlightResult(current);
-            const duration = Number(seek.max);
-            seek.value = current;
-            seek.style.setProperty("--played",100 * current / duration + "%");
-            seek.setAttribute("aria-valuetext",Math.floor(duration) + "秒中" + Math.floor(current) + "秒");
-            clock.textContent = timeLabel(current) + " / " + timeLabel(duration);
+          function frame(now) {
+            if (!playing) return;
+            t = Math.min(duration, t + (now - last) / 1000);
+            last = now;
+            if (t >= duration) { playing = false; ended = true; }
+            render();
+            if (playing) raf = requestAnimationFrame(frame);
           }
-          progress(0);
-          clip.addEventListener("loadedmetadata",() => {
-            seek.max = clip.duration;
-            progress(clip.currentTime);
+          const stage = {
+            el,
+            get ended() { return ended; },
+            get playing() { return playing; },
+            play() {
+              if (playing) return;
+              if (ended) { t = 0; ended = false; }
+              el.classList.add("armed");
+              playing = true;
+              last = performance.now();
+              cancelAnimationFrame(raf);
+              raf = requestAnimationFrame(frame);
+              render();
+            },
+            pause() {
+              if (!playing) return;
+              playing = false;
+              cancelAnimationFrame(raf);
+              render();
+            },
+            prepare() { if (ended && !noMotion.matches && !conserveData) { t = 0; ended = false; render(); } },
+            finish() { t = duration; ended = true; playing = false; el.classList.add("armed"); render(); },
+            reset() { t = 0; ended = false; playing = false; el.classList.add("armed"); render(); }
+          };
+          button.addEventListener("click", () => {
+            if (playing) { pausedByUser.add(stage); stage.pause(); }
+            else { pausedByUser.delete(stage); if (ended) stage.reset(); stage.play(); }
           });
-          clip.addEventListener("timeupdate",() => progress(clip.currentTime));
-          seek.addEventListener("input",() => {
-            const time = seek.valueAsNumber;
-            loadClip(clip);
-            clip.currentTime = time;
-            progress(time);
-          });
-          clip.addEventListener("error",() => {
-            player.querySelector(".clip-controls").hidden = true;
-            player.querySelector(".clip-error").hidden = false;
-          });
-          button.addEventListener("click",() => {
-            if (clip.paused || clip.ended) { pausedByUser.delete(clip); play(clip); }
-            else { pausedByUser.add(clip); clip.pause(); }
-          });
-          button.addEventListener("keydown",event => {
+          button.addEventListener("keydown", event => {
             if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
             event.preventDefault();
             selectPost(index + (event.key === "ArrowRight" ? 1 : -1));
-            stories[index].querySelector(".clip-toggle").focus({preventScroll:true});
+            stories[index].querySelector(".cs-toggle").focus({preventScroll:true});
           });
+          if (noMotion.matches || conserveData) stage.finish();
+          else stage.reset();
+          return stage;
         });
+
+        function syncPlayback() {
+          const ready = inView && !document.hidden && !document.querySelector("dialog[open]");
+          stages.forEach((stage, i) => {
+            if (!ready || i !== index) { stage.pause(); return; }
+            if (!noMotion.matches && !conserveData && !pausedByUser.has(stage) && !stage.ended && !stage.playing) stage.play();
+          });
+        }
         if ("IntersectionObserver" in window) {
           // Start only when the actual scene is readable below the sticky header.
           const observer = new IntersectionObserver(entries => {
             for (const entry of entries) {
-              if (entry.target !== clips[index]) continue;
+              if (entry.target !== stages[index].el) continue;
               inView = entry.intersectionRatio >= .62;
-              if (entry.isIntersecting) {
-                prepare(entry.target);
-                if (!showPosters) { showPosters = true; updatePeek(); }
-              }
               syncPlayback();
             }
-          },{threshold:[0,.62],rootMargin:"-65px 0px 0px"});
-          clips.forEach(clip => observer.observe(clip));
+          }, {threshold:[0,.62], rootMargin:"-65px 0px 0px"});
+          stages.forEach(stage => observer.observe(stage.el));
         } else syncPlayback();
-        noMotion.addEventListener("change",() => {
-          if (noMotion.matches) clips.forEach(clip => clip.pause());
+        noMotion.addEventListener("change", () => {
+          if (noMotion.matches) stages.forEach(stage => stage.finish());
           else syncPlayback();
         });
-        document.addEventListener("visibilitychange",syncPlayback);
+        document.addEventListener("visibilitychange", syncPlayback);
         const dialogs = new MutationObserver(syncPlayback);
-        document.querySelectorAll("dialog").forEach(dialog => dialogs.observe(dialog,{attributes:true,attributeFilter:["open"]}));
+        document.querySelectorAll("dialog").forEach(dialog => dialogs.observe(dialog, {attributes:true, attributeFilter:["open"]}));
 
         // Only the selected post invokes the official X widget. The isolated
         // document cannot access the consultation form or the rest of this page.
@@ -4241,6 +4604,184 @@
         :is(.scene-photo,.scene-result).bloom-in{
           --bloom-blur:0px;--bloom-scale:1;--bloom-y:8px;animation-duration:.45s}
       }
+    </style>
+
+    <style>
+      /* ===== fix-all v22: audit polish (24 items) ===== */
+      /* 1-2 logo: transparent mark, one colour logic (blue mark, neutral wordmark) */
+      .brand .mark{mix-blend-mode:normal}
+      .brand .name em{color:inherit}
+      .splash-word .ai{color:inherit}
+      /* 3 hero end panel: solid surface, steep fade so text never dissolves */
+      .sh-copy-end{
+        opacity:calc(clamp(0, calc((var(--p) - .80) * 14), 1) * clamp(0, calc((1 - var(--p)) * 60), 1));
+        transform:translateY(calc((1 - clamp(0, calc((var(--p) - .80) * 14), 1)) * 22px));
+      }
+      .sh-copy-end::before{
+        background:rgba(255,255,255,.985);border:1px solid rgba(19,28,26,.08);
+        box-shadow:0 24px 56px rgba(19,28,26,.22);backdrop-filter:none;-webkit-backdrop-filter:none;
+      }
+      /* 4 headline contrast + shade */
+      .sh-copy-main h1{text-shadow:0 3px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
+      .sh-copy-main h1 .hl{color:#5eead4}
+      .sh-kana{text-shadow:0 2px 12px rgba(0,0,0,.65)}
+      .sh-media::after{background:linear-gradient(92deg,rgba(5,16,12,.52),rgba(5,16,12,.18) 55%,transparent 78%)}
+      @media (max-width:760px){
+        .sh-ui{justify-content:flex-end;padding-bottom:122px}
+        .sh-hint{bottom:20px}
+        .sh-copy-end{left:18px;right:18px;bottom:10svh}
+        .sh-copy-end::before{left:-14px;top:-16px;bottom:-16px;width:calc(100% + 28px)}
+        .sh-copy-end .big{font-size:clamp(24px,6.4vw,32px)}
+        .sh-copy-end p{font-size:14.5px}
+        .is-mobile .sh-media::after{background:linear-gradient(0deg,rgba(3,18,15,.62),rgba(3,18,15,.22) 52%,transparent 82%)}
+      }
+      /* 7 paper plane + stamp refined */
+      .trail{color:#b7c4bb;opacity:.75}
+      .stamp{width:64px;opacity:.88;transform:rotate(8deg)}
+      @media (max-width:760px){.stamp{width:52px}}
+      /* 8 skeleton reads as generation + sharper avatar crop */
+      .muse-live .schedule li[data-progress="next"]::before,
+      .muse-live .schedule li[data-progress="next"]::after,
+      .muse-reply[data-activity="waiting"] p::before,
+      .muse-reply[data-activity="waiting"] p::after{
+        background:linear-gradient(105deg,#cfe8de 22%,#eef8f3 45%,#cfe8de 68%);background-size:220% 100%}
+      .muse-face img,.muse-reply img,.chat-av{object-fit:cover;object-position:50% 34%}
+      /* 10-12 section 02: density, time pill, alignment */
+      .moment{max-width:none;margin:0;grid-template-columns:1.12fr 1fr;align-items:stretch}
+      .scene-photo{min-height:100%}
+      .scene-result{display:flex;flex-direction:column;justify-content:center}
+      .handtime{transform:none;font:900 15px/1 var(--font-disp);letter-spacing:.14em;color:#0b3d34;
+        background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;text-shadow:none}
+      .scene-caption h3{margin-top:14px}
+      #morning .scene-photo img{object-position:70% 28%}
+      #afternoon .scene-photo img{object-position:50% 22%}
+      #evening .scene-photo img{object-position:50% 32%}
+      .scene-card{margin:22px 0 0 74px;background:#f4f9f7;border:1px solid #dcebe5;border-radius:16px;padding:16px 18px}
+      .scene-card h4{margin:0 0 10px;font-size:12.5px;font-weight:900;letter-spacing:.1em;color:var(--accent-dark)}
+      .scene-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+      .scene-card li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;font-weight:700;color:#244e44}
+      .scene-card li b{flex:none;font-variant-numeric:tabular-nums;color:var(--accent-dark);min-width:3.4em}
+      @media (max-width:900px){.moment{display:block}.scene-card{margin-left:0}.scene-result .btn{margin-left:0}}
+      /* 13-15 interactive cases: intentional states, balanced stage, refined frame */
+      .case-film{background:#edf2f0;border:1px solid #d8e2de;border-radius:18px}
+      #xp-2 .case-film{background:#eef1f6}
+      #xp-3 .case-film{background:#f6f1e7}
+      #xp-4 .case-film{background:#f1eef7}
+      #xp-5 .case-film{background:#eaf3ee}
+      .cs-app{margin:2cqw 2cqw 0;border-radius:3cqw}
+      .case-stage [data-at]{transition:opacity .3s ease,transform .34s cubic-bezier(.22,.9,.3,1.1)}
+      .case-stage.armed [data-at]:not(.on){transform:translateY(1.4cqw) scale(.99)}
+      .cs-chat{aspect-ratio:4/3.55}
+      .cs-call{aspect-ratio:4/3.7}
+      .cs-chat-body{justify-content:flex-end!important}
+      .cs-call .cs-progress{margin-block:auto}
+      @media(max-width:760px){.cs-chat{aspect-ratio:4/4.3}.cs-call{aspect-ratio:4/4.35}}
+      /* 17-18 gallery fade + badges */
+      .gallery-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);
+        mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+      @media (max-width:760px){
+        .gallery-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 6px),transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 6px),transparent)}
+      }
+      .case-media-badge{background:rgba(255,255,255,.94);color:#005f50;border:1px solid rgba(0,95,80,.18);
+        font-size:11px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:4px 10px;box-shadow:0 2px 8px rgba(19,28,26,.12)}
+      /* 19 FAQ balance + Q typography */
+      .faq-in{grid-template-columns:34% 1fr;gap:6%}
+      .faq-side{position:sticky;top:110px}
+      .faq-side img{width:118px;height:118px;border-radius:50%;object-fit:cover;object-position:50% 34%;
+        margin-top:34px;box-shadow:0 12px 30px rgba(19,28,26,.14);border:4px solid #fff}
+      .answers summary::before{font:900 20px/1 var(--font-disp);color:var(--accent)}
+      @media (max-width:900px){.faq-in{display:block}.faq-side{position:static}.faq-side img{display:none}}
+      /* 20-22 consultation */
+      .consult-bubble{word-break:auto-phrase}
+      .portrait{margin-bottom:0}
+      .portrait .blink-face{transform:none;outline:1px solid rgba(255,255,255,.55);outline-offset:5px}
+      .portrait .blink-face img{object-fit:cover;object-position:50% 32%}
+      .invite-options button{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.09);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+      @media(hover:hover){.invite-options button:hover{border-color:#a2f1db;background:rgba(255,255,255,.17);transform:translateY(-1px)}}
+      .invite-options button[aria-pressed=true]{box-shadow:0 8px 20px rgba(0,40,32,.25)}
+      /* 23-24 subpages share the top page language */
+      .view .page{background:radial-gradient(ellipse at 88% 0%,#fff0d7 0%,transparent 46%),#fcfaf5}
+      .page-label{border-left:none;border-radius:999px;padding:7px 16px}
+      .page-title{letter-spacing:.02em}
+      .chat-bubble-user{background:var(--accent-soft);border-color:#c4e2d8}
+      .chat-bubble-user .chat-who{color:var(--accent-dark)}
+      .rail-title{border-bottom:3px solid var(--accent)}
+      .rail-list button:hover,.rail-list a:hover{color:var(--accent-dark)}
+      .live-badge{color:var(--accent-dark)}
+      .live-dot{background:var(--accent)}
+      .story-lead .story-photo{aspect-ratio:16/7.2;border-radius:18px}
+      .story-lead h2{font-size:clamp(30px,4.4vw,44px)}
+      .story-photo{border-radius:14px}
+      @media (max-width:700px){.story-lead .story-photo{aspect-ratio:16/10}}
+    </style>
+
+    <style>
+      /* ===== fix-3 v23: shopping photo / dialog panel / LINE pacing ===== */
+      /* 2. Gallery detail dialog: image anchored top on a designed deep-green
+         panel (dot pattern + rings), so the left column never reads empty. */
+      #gallery-viewer figure{
+        justify-content:flex-start;padding:26px 20px 18px;
+        background:
+          radial-gradient(circle at 88% 96%,transparent 0 74px,rgba(255,255,255,.13) 75px 76px,transparent 77px),
+          radial-gradient(circle at 88% 96%,transparent 0 118px,rgba(255,255,255,.09) 119px 120px,transparent 121px),
+          radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px),
+          linear-gradient(165deg,#0e5646,#07362c);
+        background-size:auto,auto,18px 18px,auto;
+      }
+      #gallery-viewer figure::before{
+        content:"実際の画面";align-self:flex-start;margin-bottom:14px;
+        color:#bfe9da;font-size:11px;font-weight:800;letter-spacing:.16em;
+        border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:5px 11px;
+      }
+      #gallery-viewer .post-zoom img{
+        max-width:100%;border:1px solid rgba(255,255,255,.28);
+        box-shadow:0 18px 38px rgba(0,0,0,.38);
+      }
+      #gallery-viewer figcaption{color:#cfe8de}
+      #gallery-viewer figcaption button{
+        color:#fff;background:rgba(255,255,255,.13);border-radius:50%;height:44px;
+      }
+      #gallery-viewer .post-copy{align-self:start}
+      #gallery-viewer.enlarged figure{background:#07362c;padding:0 0 6px}
+      #gallery-viewer.enlarged figure::before{display:none}
+      @media(max-width:760px){
+        #gallery-viewer figure{padding:16px 15px 10px}
+        #gallery-viewer figure::before{margin-bottom:10px}
+      }
+      /* 3. Group LINE: date pill + always-visible input bar frame the chat;
+         messages stack from the top like a real chat app. */
+      .cs-chat-body{justify-content:flex-start!important}
+      .cs-chat.armed [data-at]:not(.on){display:none}
+      @media(prefers-reduced-motion:no-preference){
+        .cs-chat.armed [data-at].on{animation:csMsgIn .34s cubic-bezier(.22,.9,.3,1.1)}
+        @keyframes csMsgIn{from{opacity:0;transform:translateY(1.4cqw) scale(.99)}}
+      }
+      .cs-date{
+        align-self:center;flex:none;background:rgba(23,63,51,.32);color:#fff;
+        font-size:clamp(10px,2.7cqw,13px);font-weight:700;border-radius:999px;
+        padding:.7cqw 3.4cqw;letter-spacing:.06em;
+      }
+      .cs-inputbar{
+        flex:none;display:flex;align-items:center;gap:2.4cqw;
+        background:#fff;border-top:1px solid #e3ece8;padding:2cqw 3.2cqw;
+      }
+      .cs-input-plus{
+        width:7cqw;height:7cqw;max-width:34px;max-height:34px;flex:none;border-radius:50%;
+        border:1.5px solid #c9d8d1;color:#5b7a6e;display:grid;place-items:center;
+        font-size:clamp(15px,4.4cqw,21px);font-weight:400;line-height:1;
+      }
+      .cs-input-field{
+        flex:1;min-width:0;background:#f2f5f3;border-radius:999px;color:#8aa096;
+        font-size:clamp(11.5px,3.3cqw,16px);font-weight:600;padding:2cqw 3.8cqw;
+        white-space:nowrap;overflow:hidden;
+      }
+      .cs-input-send{
+        width:7cqw;height:7cqw;max-width:34px;max-height:34px;flex:none;border-radius:50%;
+        background:var(--cs-accent);color:#fff;display:grid;place-items:center;
+      }
+      .cs-input-send svg{width:4.2cqw;height:4.2cqw;max-width:20px;max-height:20px}
     </style>
 </body>
 </html>
